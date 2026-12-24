@@ -90,9 +90,19 @@ git fetch upstream --tags
 git log 1.42.7..upstream/main -- "DockDoor/Utilities/Window Management"
 ```
 
-## ライセンスと謝辞
+## ライセンス
 
-ライセンスは、DockDoor と同じ [GPL-3.0](LICENSE) です。
+[GPL-3.0](LICENSE)（またはそれ以降の版）です。
+使う、直す、配ることは自由ですが、配るときは同じライセンスで、ソースコードも公開してください。
+著作権の表示、改変の記録、使っている部品のライセンスは [NOTICE](NOTICE) にあります。
 
-ウインドウを集めて前に出す仕組みは、[ejbills](https://github.com/ejbills) さんと DockDoor に貢献された方々が作ったものです。
-MadoTab での変更は、Claude を使って行いました。
+## 謝辞
+
+MadoTab は、[ejbills](https://github.com/ejbills) さんの DockDoor を改変したものです。
+どのアプリのウインドウも見つけて覚え、前に出す仕組みは、ejbills さんと [DockDoor に貢献された方々](https://github.com/ejbills/DockDoor/graphs/contributors)が作りました。
+行数でいえば、いまも4分の3ほどがそのコードです。
+
+MadoTab での変更は、何を残して何を捨てるかを竹河が決め、Claude を使って書きました。
+
+MadoTab は DockDoor の公式の版ではありません。
+MadoTab の不具合を、DockDoor に報告しないでください。
