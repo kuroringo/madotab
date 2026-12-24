@@ -143,6 +143,10 @@ extension AXUIElement {
 
     private static let unreachable = UnreachableWindows()
 
+    private static func frameKey(_ window: [String: AnyObject]) -> CGRect {
+        (window[kCGWindowBounds as String] as? NSDictionary).flatMap { CGRect(dictionaryRepresentation: $0) } ?? .null
+    }
+
     static func allWindows(_ pid: pid_t, appElement: AXUIElement, app: NSRunningApplication? = nil, cgCandidates: [[String: AnyObject]]? = nil) -> [AXUIElement] {
         guard !AXResponsiveness.isUnresponsive(pid) else { return [] }
 
@@ -163,6 +167,7 @@ extension AXUIElement {
             let candidates = cgCandidates ?? getCGWindowCandidates(for: pid)
             let knownIDs = Set(set.compactMap { try? $0.cgWindowId() })
             let activeSpaces = currentActiveSpaceIDs()
+            let frames = Dictionary(candidates.map { (Self.frameKey($0), 1) }, uniquingKeysWith: +)
             let unreached = candidates.compactMap { desc -> CGWindowID? in
                 let windowID = CGWindowID((desc[kCGWindowNumber as String] as? NSNumber)?.uint32Value ?? 0)
                 guard (desc[kCGWindowLayer as String] as? NSNumber)?.intValue == 0,
@@ -171,7 +176,10 @@ extension AXUIElement {
                 else { return nil }
                 let isOnscreen = (desc[kCGWindowIsOnscreen as String] as? NSNumber)?.boolValue ?? false
                 let spaces = Set(windowID.cgsSpaces().map { Int($0) })
-                return isOnscreen || spaces.isEmpty || spaces.isDisjoint(with: activeSpaces) ? windowID : nil
+                if isOnscreen { return windowID }
+                // Without a Space it is either a background tab, which has the frame of its window, or a helper no one sees.
+                if spaces.isEmpty { return frames[Self.frameKey(desc), default: 0] > 1 ? windowID : nil }
+                return spaces.isDisjoint(with: activeSpaces) ? windowID : nil
             }
             let wanted = unreachable.worthTrying(Set(unreached))
             if !wanted.isEmpty {

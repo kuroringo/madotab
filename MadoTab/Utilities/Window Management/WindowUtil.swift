@@ -234,12 +234,13 @@ extension WindowUtil {
             [.ignoreGlobalClipShape, .fullSize, qualityOption]
         ) as? [CGImage]
         let capturedImage = capturedWindows?.first
-        let transparent = capturedImage.map(isFullyTransparent) ?? false
         let clipped = capturedImage.map { isClippedBySpaceTransition($0, bounds: bounds, windowID: windowID) } ?? false
-        guard let capturedImage, !transparent, !clipped else {
+        guard let capturedImage, !clipped else {
             throw captureError
         }
-        return PreviewImageScaler.downscaled(capturedImage, target: targetPixelSize)
+        let image = PreviewImageScaler.downscaled(capturedImage, target: targetPixelSize)
+        guard !isBlank(image) else { throw captureError }
+        return image
     }
 
     private static func isClippedBySpaceTransition(_ image: CGImage, bounds: CGRect?, windowID: CGWindowID) -> Bool {
@@ -251,31 +252,25 @@ extension WindowUtil {
         return !spaces.isEmpty && spaces.isDisjoint(with: currentActiveSpaceIDs())
     }
 
-    private static func isFullyTransparent(_ image: CGImage) -> Bool {
-        let alphaOffset: Int
-        switch image.alphaInfo {
-        case .premultipliedFirst, .first: alphaOffset = 0
-        case .premultipliedLast, .last: alphaOffset = 3
-        default: return false
-        }
+    /// Background tabs that were never drawn come out transparent or in a single color. Samples a grid of pixels.
+    private static func isBlank(_ image: CGImage) -> Bool {
         guard image.bitsPerPixel == 32,
               let data = image.dataProvider?.data,
-              let bytes = CFDataGetBytePtr(data)
+              let bytes = CFDataGetBytePtr(data),
+              CFDataGetLength(data) >= image.height * image.bytesPerRow
         else { return false }
-        let length = CFDataGetLength(data)
-        let stepX = max(image.width / 16, 1)
-        let stepY = max(image.height / 16, 1)
-        var y = 0
-        while y < image.height {
-            var x = 0
-            while x < image.width {
-                let offset = y * image.bytesPerRow + x * 4 + alphaOffset
-                if offset < length, bytes[offset] != 0 { return false }
-                x += stepX
+        var counts: [UInt32: Int] = [:]
+        var total = 0
+        // Leaves out the title and tab bar, which are there even when the content isn't.
+        for y in stride(from: image.height / 8, to: image.height, by: max(image.height / 32, 1)) {
+            for x in stride(from: 0, to: image.width, by: max(image.width / 32, 1)) {
+                let pixel = UnsafeRawPointer(bytes).loadUnaligned(fromByteOffset: y * image.bytesPerRow + x * 4, as: UInt32.self)
+                counts[pixel, default: 0] += 1
+                total += 1
             }
-            y += stepY
         }
-        return true
+        // Rounded corners leave a few odd pixels.
+        return Double(counts.values.max() ?? 0) > Double(total) * 0.99
     }
 
     static func cachedWindowElements(for pid: pid_t) -> [AXUIElement] {
