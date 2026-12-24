@@ -29,7 +29,13 @@ struct SwitcherLayout: Equatable {
     }
 
     /// Makes the previews smaller step by step until all of them fit on the screen. Below a readable size the list scrolls instead.
-    static func fitting(count: Int, previewSize: CGSize, limit: Int, screen: CGSize) -> SwitcherLayout {
+    /// Without a limit the list stays narrow enough to take in at a glance, and uses the whole width only when it has to.
+    static func fitting(count: Int, previewSize: CGSize, limit: Int?, screen: CGSize) -> SwitcherLayout {
+        if limit == nil {
+            let comfortable = SwitcherLayout(count: count, previewSize: previewSize, limit: 8, availableWidth: screen.width)
+            if comfortable.panelSize.height <= screen.height { return comfortable }
+        }
+        let limit = limit ?? .max
         var size = previewSize
         while true {
             let layout = SwitcherLayout(count: count, previewSize: size, limit: limit, availableWidth: screen.width)

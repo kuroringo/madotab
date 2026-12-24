@@ -53,8 +53,8 @@ struct SettingsView: View {
                 }
                 .pickerStyle(.segmented)
                 Picker("Max Columns", selection: $maxColumns) {
-                    Text("Automatic").tag(Defaults.Keys.maxColumns.defaultValue)
-                    ForEach(2 ... 6, id: \.self) { Text(verbatim: "\($0)").tag($0) }
+                    Text("Automatic").tag(nil as Int?)
+                    ForEach(2 ... 6, id: \.self) { Text(verbatim: "\($0)").tag(Optional($0)) }
                 }
             }
 

@@ -12,6 +12,8 @@ final class SwitcherController {
     private let state = SwitcherState()
     private let panel = SwitcherPanel()
     private var screen: NSScreen?
+    /// The window that was in front when the switcher opened.
+    private var previousWindow: WindowInfo?
     private var clickMonitor: Any?
     private var lastRefresh = Date.distantPast
 
@@ -60,8 +62,11 @@ final class SwitcherController {
 
         let mouse = NSEvent.mouseLocation
         screen = NSScreen.screens.first { NSMouseInRect(mouse, $0.frame, false) } ?? NSScreen.main
-        // The first window is the current one, so a quick Cmd+Tab goes to the one before it.
-        state.reset(to: windows, selecting: backward ? windows.count - 1 : min(1, windows.count - 1))
+        // A quick Cmd+Tab goes to the window used before the current one, which comes first in the list.
+        // An app without windows, such as Finder with only the desktop, isn't there.
+        let startsWithCurrent = windows[0].app == NSWorkspace.shared.frontmostApplication
+        previousWindow = startsWithCurrent ? windows[0] : nil
+        state.reset(to: windows, selecting: backward ? windows.count - 1 : min(startsWithCurrent ? 1 : 0, windows.count - 1))
         updateLayout()
         panel.show(SwitcherView(state: state) { [weak self] index in
             self?.state.select(index)
@@ -82,7 +87,8 @@ final class SwitcherController {
         let window = state.selectedWindow
         close()
         guard let window else { return }
-        // Record it right away: the next Cmd+Tab may come before macOS reports the change.
+        // Record both right away, so that the next Cmd+Tab leads back even before macOS reports the change.
+        previousWindow.map(WindowUtil.updateTimestampOptimistically)
         WindowUtil.updateTimestampOptimistically(for: window)
         window.bringToFront()
     }
@@ -109,8 +115,23 @@ final class SwitcherController {
 
     /// Recently used windows first, then running apps without windows.
     private static func switchableWindows() -> [WindowInfo] {
-        let windows = WindowUtil.getAllWindowsOfAllApps()
+        var windows = WindowUtil.getAllWindowsOfAllApps()
+        // The record of use can lag behind, for example when an app restores many windows at once.
+        if let current = currentWindowIndex(in: windows) {
+            windows.insert(windows.remove(at: current), at: 0)
+        }
         return windows + WindowUtil.getWindowlessRunningApps(existingWindows: windows)
+    }
+}
+
+private extension SwitcherController {
+    /// The frontmost window of the active app, as it is on the screen right now.
+    static func currentWindowIndex(in windows: [WindowInfo]) -> Int? {
+        guard let app = NSWorkspace.shared.frontmostApplication,
+              let onScreen = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]]
+        else { return nil }
+        let candidates = Dictionary(windows.enumerated().filter { $1.app == app }.map { ($1.id, $0) }) { first, _ in first }
+        return onScreen.lazy.compactMap { ($0[kCGWindowNumber as String] as? CGWindowID).flatMap { candidates[$0] } }.first
     }
 }
 

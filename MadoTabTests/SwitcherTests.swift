@@ -92,4 +92,11 @@ struct SwitcherLayoutTests {
         let tooMany = SwitcherLayout.fitting(count: 200, previewSize: size, limit: 5, screen: screen)
         #expect(tooMany.previewSize.width >= SwitcherLayout.minimumPreviewWidth && tooMany.panelSize.height > screen.height)
     }
+
+    @Test func automaticUsesTheWholeWidthOnlyWhenItHasTo() {
+        let screen = CGSize(width: 2560, height: 1410), small = CGSize(width: 200, height: 125)
+        #expect(SwitcherLayout.fitting(count: 30, previewSize: small, limit: nil, screen: screen).columns == 8)
+        let many = SwitcherLayout.fitting(count: 80, previewSize: CGSize(width: 300, height: 187.5), limit: nil, screen: screen)
+        #expect(many.columns > 8 && many.panelSize.height <= screen.height)
+    }
 }
