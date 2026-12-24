@@ -37,6 +37,8 @@ final class KeyMonitor {
     private func createTaps() {
         modifierTap = nil
         keyTap = nil
+        // The new taps can't know about a switch in progress.
+        if interpreter.isSwitching { send(.cancel) }
         interpreter = KeyInterpreter()
         isKeyTapWanted = false
         guard InputPermissionMonitor.canPostEvents else { return }
@@ -52,13 +54,15 @@ final class KeyMonitor {
     }
 
     private func modifierTapReceived(_ type: CGEventType, _ event: CGEvent) {
-        guard type == .flagsChanged else {
+        var flags = event.flags
+        if type != .flagsChanged {
+            // macOS switched the tap off, so Command may have been let go unnoticed.
             modifierTap?.isEnabled = true
-            return
+            flags = CGEventSource.flagsState(.combinedSessionState)
         }
         // Command is held back until this returns, so the next key already finds the key tap switched on.
-        setKeyTapWanted(event.flags.contains(.maskCommand))
-        send(interpreter.modifiersChanged(event.flags))
+        setKeyTapWanted(flags.contains(.maskCommand))
+        send(interpreter.modifiersChanged(flags))
     }
 
     /// Returns whether the key is kept from the current app.
