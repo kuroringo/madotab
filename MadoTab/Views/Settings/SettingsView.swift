@@ -30,6 +30,7 @@ struct SettingsView: View {
     @StateObject private var permissions = PermissionsChecker()
     @Default(.previewWidth) private var previewWidth
     @Default(.maxColumns) private var maxColumns
+    @Default(.showsMenuBarIcon) private var showsMenuBarIcon
 
     private static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "Unknown"
     private static let repository = URL(string: "https://github.com/ejbills/DockDoor")!
@@ -38,6 +39,12 @@ struct SettingsView: View {
         Form {
             Section {
                 LaunchAtLogin.Toggle(String(localized: "Launch MadoTab at login"))
+                Toggle(isOn: $showsMenuBarIcon) {
+                    Text("Show menu bar icon")
+                    if !showsMenuBarIcon {
+                        Text("To see these settings again, open MadoTab from the Applications folder.")
+                    }
+                }
                 Picker("Preview Size", selection: Binding(
                     get: { PreviewSize.allCases.first { $0.size.width == previewWidth } },
                     set: { $0?.apply() }

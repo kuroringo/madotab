@@ -1,4 +1,6 @@
 import Cocoa
+import Defaults
+import LaunchAtLogin
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     private let settings = SettingsManager()
@@ -7,6 +9,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     private var windowObservers: WindowManipulationObservers?
     private var permissionMonitor: InputPermissionMonitor?
     private var statusItem: NSStatusItem?
+    private var iconObservation: Task<Void, Never>?
     private var titleExpiryTimer: Timer?
     private var recoveryTask: Task<Void, Never>?
 
@@ -19,6 +22,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         // An app that hangs must not hang the switcher.
         AXUIElementSetMessagingTimeout(AXUIElementCreateSystemWide(), 1.0)
         setUpMenuBar()
+        setUpKeyboardShortcuts()
 
         let switcher = SwitcherController()
         self.switcher = switcher
@@ -28,7 +32,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             onGrant: { [weak self] in self?.restart() },
             onChange: { [weak self] in self?.recoverObserversAndTaps() }
         )
-        if !AXIsProcessTrusted() || !CGPreflightScreenCaptureAccess() {
+        // Without the menu bar icon, opening the app is the only way to its settings. Not at login, though.
+        let isOpenedForSettings = !Defaults[.showsMenuBarIcon] && !LaunchAtLogin.wasLaunchedAtLogin
+        if isOpenedForSettings || !AXIsProcessTrusted() || !CGPreflightScreenCaptureAccess() {
             openSettings()
         }
 
@@ -133,6 +139,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         statusItem?.button?.image = Self.menuBarIcon
         statusItem?.menu = menu
+        iconObservation = Task { @MainActor [weak self] in
+            for await isShown in Defaults.updates(.showsMenuBarIcon) {
+                self?.statusItem?.isVisible = isShown
+            }
+        }
+    }
+
+    /// Never seen, because the app lives in the menu bar, but it makes Cmd+W and Cmd+Q work in the settings window.
+    private func setUpKeyboardShortcuts() {
+        let menu = NSMenu()
+        menu.addItem(withTitle: String(localized: "Close"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        menu.addItem(withTitle: String(localized: "Quit MadoTab"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let item = NSMenuItem()
+        item.submenu = menu
+        NSApp.mainMenu = NSMenu()
+        NSApp.mainMenu?.addItem(item)
     }
 
     func validateMenuItem(_ item: NSMenuItem) -> Bool {
