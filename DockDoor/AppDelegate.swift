@@ -145,6 +145,19 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         URLCache.shared.removeAllCachedResponses()
     }
 
+    /// An arched window on a sill.
+    private static let menuBarIcon: NSImage? = {
+        let svg = """
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#000" \
+        stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">\
+        <path d="M4 15.6V7.4a5 5 0 0 1 10 0v8.2M9 2.6v13M4 9.2h10M2 15.8H16"/></svg>
+        """
+        let image = NSImage(data: Data(svg.utf8))
+        image?.isTemplate = true
+        image?.accessibilityDescription = "MadoTab"
+        return image
+    }()
+
     func setupMenuBar() {
         guard statusBarItem == nil else { return }
 
@@ -154,7 +167,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
 
-        button.image = NSImage(systemSymbolName: "window.vertical.closed", accessibilityDescription: "MadoTab")
+        button.image = Self.menuBarIcon
 
         button.action = #selector(statusBarButtonClicked(_:))
         button.target = self
