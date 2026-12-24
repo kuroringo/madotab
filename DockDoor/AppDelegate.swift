@@ -188,7 +188,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(actionsItem)
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: String(localized: "Support DockDoor"), action: #selector(openDonationPage), keyEquivalent: ""))
-        menu.addItem(NSMenuItem(title: String(localized: "Leave a Review"), action: #selector(openReviewPage), keyEquivalent: ""))
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: String(localized: "Restart DockDoor"), action: #selector(restartAppWrapper), keyEquivalent: ""))
         menu.addItem(NSMenuItem(title: String(localized: "Quit DockDoor"), action: #selector(quitAppWrapper), keyEquivalent: "q"))
@@ -217,10 +216,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func openDonationPage() {
         NSWorkspace.shared.open(Links.donate)
-    }
-
-    @objc private func openReviewPage() {
-        NSWorkspace.shared.open(Links.review)
     }
 
     private var wakeRecoveryTask: Task<Void, Never>?
