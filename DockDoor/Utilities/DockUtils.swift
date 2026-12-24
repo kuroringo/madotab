@@ -39,6 +39,36 @@ class DockUtils {
         }
     }
 
+    static func screenIndexHoldingDock(
+        dockRect: CGRect,
+        screenFrames: [CGRect],
+        dockPosition: DockPosition
+    ) -> Int? {
+        var best: (index: Int, distance: CGFloat)?
+
+        for (index, frame) in screenFrames.enumerated() {
+            let distance: CGFloat
+            switch dockPosition {
+            case .bottom:
+                guard dockRect.midX >= frame.minX, dockRect.midX <= frame.maxX else { continue }
+                distance = min(abs(frame.maxY - dockRect.minY), abs(frame.maxY - dockRect.maxY))
+            case .left:
+                guard dockRect.midY >= frame.minY, dockRect.midY <= frame.maxY else { continue }
+                distance = min(abs(frame.minX - dockRect.maxX), abs(frame.minX - dockRect.minX))
+            case .right:
+                guard dockRect.midY >= frame.minY, dockRect.midY <= frame.maxY else { continue }
+                distance = min(abs(frame.maxX - dockRect.minX), abs(frame.maxX - dockRect.maxX))
+            default:
+                return nil
+            }
+            if best == nil || distance < best!.distance {
+                best = (index, distance)
+            }
+        }
+
+        return best?.index
+    }
+
     private static func dockListFrame(pid: pid_t) -> CGRect? {
         guard let list = try? AXUIElementCreateApplication(pid).children()?
             .first(where: { (try? $0.role()) == kAXListRole }),
@@ -54,7 +84,7 @@ class DockUtils {
         else { return nil }
 
         let screens = NSScreen.screens
-        guard let index = DockLockerGeometry.screenIndexHoldingDock(
+        guard let index = screenIndexHoldingDock(
             dockRect: listFrame,
             screenFrames: screens.map(\.cgFrame),
             dockPosition: getDockPosition()
@@ -71,7 +101,7 @@ class DockUtils {
 
         let position = getDockPosition()
         let screens = NSScreen.screens.map(\.cgFrame)
-        guard let index = DockLockerGeometry.screenIndexHoldingDock(dockRect: list, screenFrames: screens, dockPosition: position) else { return nil }
+        guard let index = screenIndexHoldingDock(dockRect: list, screenFrames: screens, dockPosition: position) else { return nil }
         let screen = screens[index]
         let pid = dockApp.processIdentifier
         let horizontalRange = (screen.minX + 32) ... max(screen.minX + 32, screen.maxX - 32)

@@ -120,7 +120,6 @@ private class WindowSwitchingCoordinator {
     private var currentSessionId = UUID()
     /// When true, initialization should complete but immediately select the window instead of showing UI
     private var shouldSelectImmediately = false
-    var trackpadOpenedCurrentSession = false
 
     private static var lastUpdateAllWindowsTime: Date?
     private static let updateAllWindowsThrottleInterval: TimeInterval = 5.0
@@ -512,7 +511,6 @@ class KeybindHelper {
 
     private var monitorTimer: Timer?
     private var unmanagedEventTapUserInfo: Unmanaged<KeybindHelperUserInfo>?
-    private var trackpadSwipeTrigger: TrackpadSwipeTrigger?
 
     init(previewCoordinator: SharedPreviewWindowCoordinator) {
         self.previewCoordinator = previewCoordinator
@@ -521,11 +519,6 @@ class KeybindHelper {
         }
         setupEventTap()
         startMonitoring()
-        if Defaults[.enableWindowSwitcher], Defaults[.enableTrackpadSwitcherSwipe] {
-            trackpadSwipeTrigger = TrackpadSwipeTrigger { [weak self] event in
-                self?.handleTrackpadSwipe(event)
-            }
-        }
     }
 
     func reset() {
@@ -533,7 +526,6 @@ class KeybindHelper {
         resetState()
         setupEventTap()
         startMonitoring()
-        trackpadSwipeTrigger?.reset()
     }
 
     func recover() {
@@ -1219,46 +1211,6 @@ class KeybindHelper {
         }
     }
 
-    @MainActor
-    func handleGestureSwitcher(_ event: TrackpadSwipeEvent) {
-        handleTrackpadSwipe(event, requiresSwipeSetting: false)
-    }
-
-    @MainActor
-    private func handleTrackpadSwipe(_ event: TrackpadSwipeEvent, requiresSwipeSetting: Bool = true) {
-        Task { @MainActor [weak self] in
-            guard let self else { return }
-            switch event {
-            case .open, .cycleForward, .cycleBackward:
-                guard Defaults[.enableWindowSwitcher], !requiresSwipeSetting || Defaults[.enableTrackpadSwitcherSwipe] else { return }
-                if event == .open {
-                    guard !WindowUtil.shouldIgnoreKeybindForFrontmostApp() else { return }
-                    if !windowSwitchingCoordinator.isActive(previewCoordinator: previewCoordinator) {
-                        windowSwitchingCoordinator.trackpadOpenedCurrentSession = true
-                    }
-                }
-                await windowSwitchingCoordinator.handleWindowSwitching(
-                    previewCoordinator: previewCoordinator,
-                    isModifierPressed: event == .open,
-                    isShiftPressed: event == .cycleBackward
-                )
-            case .release:
-                guard windowSwitchingCoordinator.trackpadOpenedCurrentSession else { return }
-                windowSwitchingCoordinator.trackpadOpenedCurrentSession = false
-                guard !Defaults[.preventSwitcherHide],
-                      !(Defaults[.focusSearchOnWindowSwitcherOpen] && Defaults[.enableWindowSwitcherSearch]),
-                      !previewCoordinator.isSearchWindowFocused
-                else { return }
-                selectOnSwitcherRelease()
-            case .cancel:
-                guard windowSwitchingCoordinator.trackpadOpenedCurrentSession else { return }
-                windowSwitchingCoordinator.trackpadOpenedCurrentSession = false
-                windowSwitchingCoordinator.cancelSwitching(previewCoordinator: previewCoordinator)
-                previewCoordinator.hideWindow()
-            }
-        }
-    }
-
     private func determineActionForKeyDown(event: CGEvent) -> (shouldConsume: Bool, actionTask: (() async -> Void)?) {
         let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
         let flags = event.flags
@@ -1674,7 +1626,6 @@ class KeybindHelper {
         opensBackward: Bool = false
     ) {
         guard Defaults[.enableWindowSwitcher] else { return }
-        windowSwitchingCoordinator.trackpadOpenedCurrentSession = false
         windowStashedByShortcut = nil
         hasProcessedModifierRelease = false
         currentInvocationMode = mode

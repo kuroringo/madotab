@@ -326,7 +326,10 @@ extension DockObserver {
     }
 
     func cmdTabSwitcherFrame() -> CGRect? {
-        cmdTabSwitcherElement.flatMap { ActiveAppIndicatorDockDetection.appKitFrame(of: $0) }
+        guard let element = cmdTabSwitcherElement, let position = try? element.position(), let size = try? element.size() else { return nil }
+        let frame = CGRect(origin: position, size: size)
+        let screen = NSScreen.screenFromQuartzPoint(CGPoint(x: frame.midX, y: frame.midY))
+        return CGRect(origin: DockObserver.nsPointFromCGPoint(CGPoint(x: frame.minX, y: frame.maxY), forScreen: screen), size: size)
     }
 
     func selectedCmdTabPID() -> pid_t? {

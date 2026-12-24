@@ -9,12 +9,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var windowSeeder: WindowSeeder?
     private var previewCoordinator: SharedPreviewWindowCoordinator?
     private var keybindHelper: KeybindHelper?
-    private var windowGestureController: WindowGestureController?
-    private var activeAppIndicator: ActiveAppIndicatorCoordinator?
-    private var dockLocker: DockLocker?
     private var statusBarItem: NSStatusItem?
     private var titleExpiryTimer: Timer?
-    private let windowActionsMenu = WindowActionsMenuController()
     #if DEBUG
         private var debugHarness: DebugTestHarness?
     #endif
@@ -83,21 +79,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 keybindHelper = KeybindHelper(previewCoordinator: currentPreviewCoordinator)
             }
 
-            if Defaults[.enableWindowGestures] {
-                windowGestureController = WindowGestureController(previewCoordinator: currentPreviewCoordinator) { [weak self] event in
-                    self?.keybindHelper?.handleGestureSwitcher(event)
-                }
-            }
-
-            if Defaults[.showActiveAppIndicator] {
-                activeAppIndicator = ActiveAppIndicatorCoordinator()
-            }
-
-            NSScreen.migrateScreenIdentifier(.lockedDockScreenIdentifier)
             NSScreen.migrateScreenIdentifier(.pinnedScreenIdentifier)
-            if Defaults[.enableDockLocking] {
-                dockLocker = DockLocker()
-            }
         }
 
         Task(priority: .high) { [weak self] in
@@ -187,9 +169,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let menu = NSMenu()
         menu.addItem(NSMenuItem(title: String(localized: "Open Settings"), action: #selector(openSettingsWindow(_:)), keyEquivalent: ""))
         menu.addItem(NSMenuItem.separator())
-        let actionsItem = NSMenuItem(title: windowActionsMenu.menu.title, action: nil, keyEquivalent: "")
-        actionsItem.submenu = windowActionsMenu.menu
-        menu.addItem(actionsItem)
         let sizeItem = NSMenuItem(title: String(localized: "Preview Size"), action: nil, keyEquivalent: "")
         let sizeMenu = NSMenu()
         for (index, size) in PreviewSize.allCases.enumerated() {
@@ -200,8 +179,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
         sizeItem.submenu = sizeMenu
         menu.addItem(sizeItem)
-        menu.addItem(NSMenuItem.separator())
-        menu.addItem(NSMenuItem(title: String(localized: "Support DockDoor"), action: #selector(openDonationPage), keyEquivalent: ""))
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: String(localized: "Restart DockDoor"), action: #selector(restartAppWrapper), keyEquivalent: ""))
         menu.addItem(NSMenuItem(title: String(localized: "Quit DockDoor"), action: #selector(quitAppWrapper), keyEquivalent: "q"))
@@ -230,10 +207,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func restartAppWrapper() {
         restartApp()
-    }
-
-    @objc private func openDonationPage() {
-        NSWorkspace.shared.open(Links.donate)
     }
 
     private var wakeRecoveryTask: Task<Void, Never>?
@@ -281,8 +254,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         dockObserver?.reset()
         keybindHelper?.recover()
         appClosureObserver?.reset()
-        dockLocker?.reset()
-        windowGestureController?.reset()
     }
 
     @objc func openSettingsWindow(_ sender: Any?) {
@@ -290,10 +261,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.activate(ignoringOtherApps: true)
 
         settingsManager?.showSettings()
-    }
-
-    func closeSettingsWindow() {
-        settingsManager?.close()
     }
 
     func quitApp() {

@@ -170,7 +170,10 @@ enum LauncherShortcutResolver {
     private static func dockShowsOnShortcutTile(_ app: NSRunningApplication, shortcutURL: URL) -> Bool {
         guard app is InPlaceReexecApplication else { return dockSawLaunch(of: app) }
         let shortcutPath = shortcutURL.standardizedFileURL.path
-        return (try? ActiveAppIndicatorDockDetection.dockList()?.children())?.contains { item in
+        let dockList = DockUtils.runningDock
+            .flatMap { try? AXUIElementCreateApplication($0.processIdentifier).children() }?
+            .first { (try? $0.role()) == kAXListRole }
+        return (try? dockList?.children())?.contains { item in
             (try? item.subrole()) == "AXApplicationDockItem" &&
                 (try? item.appIsRunning()) == true &&
                 (try? item.attribute(kAXURLAttribute, NSURL.self)?.absoluteURL)?.standardizedFileURL.path == shortcutPath

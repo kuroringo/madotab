@@ -345,6 +345,9 @@ final class DockObserver {
 
         currentDockPID = dockAppPID
 
+        // Hovering over the Dock only matters for Dock previews.
+        guard Defaults[.enableDockPreviews] else { return }
+
         guard let children = try? dockAppElement.children(),
               let axList = children.first(where: { element in
                   (try? element.role()) == kAXListRole
@@ -384,10 +387,6 @@ final class DockObserver {
         }
 
         guard Defaults[.dockPreviewActivationMode] == .hover else {
-            return
-        }
-
-        if handleHoveredFolderDockItemIfNeeded(mouseLocation: currentMouseLocation) {
             return
         }
 
@@ -540,46 +539,6 @@ final class DockObserver {
                 DebugLogger.log("DockObserver", details: "Failed to fetch windows for \(refreshLogContext): \(error)")
             }
         }
-    }
-
-    @MainActor
-    private func handleHoveredFolderDockItemIfNeeded(mouseLocation: CGPoint) -> Bool {
-        guard let folderItem = getHoveredFolderDockItem() else { return false }
-
-        _ = showFolderPreviewIfPossible(folderItem: folderItem, mouseLocation: mouseLocation)
-        return true
-    }
-
-    @MainActor
-    private func showHoveredFolderDockItemPreviewIfPossible(mouseLocation: CGPoint) -> Bool {
-        guard let folderItem = getHoveredFolderDockItem() else { return false }
-        return showFolderPreviewIfPossible(folderItem: folderItem, mouseLocation: mouseLocation)
-    }
-
-    @MainActor
-    private func showFolderPreviewIfPossible(folderItem: FolderDockItemInfo, mouseLocation: CGPoint) -> Bool {
-        guard Defaults[.enableDockPreviews],
-              Defaults[.enableFolderWidget]
-        else {
-            return false
-        }
-
-        guard let accessibleURL = FolderWidgetAuthorization.accessibleURL(for: folderItem.url) else {
-            return false
-        }
-
-        let mouseScreen = NSScreen.screenFromQuartzPoint(mouseLocation)
-        let convertedMouseLocation = DockObserver.nsPointFromCGPoint(mouseLocation, forScreen: mouseScreen)
-
-        previewCoordinator.showFolderWidget(
-            folderURL: accessibleURL,
-            folderName: folderItem.title,
-            mouseLocation: convertedMouseLocation,
-            mouseScreen: mouseScreen,
-            dockItemElement: folderItem.dockItemElement
-        )
-
-        return true
     }
 
     /// Returns the currently selected (hovered) dock item, if any.
@@ -1024,19 +983,6 @@ final class DockObserver {
         guard shouldActivate else { return false }
 
         let mouseLocation = DockObserver.getMousePosition()
-
-        if let folderItem = getHoveredFolderDockItem(), isPointOverDockItem(event.location, item: folderItem.dockItemElement) {
-            guard Defaults[.enableFolderWidget],
-                  FolderWidgetAuthorization.accessibleURL(for: folderItem.url) != nil
-            else {
-                return false
-            }
-
-            Task { @MainActor [weak self] in
-                self?.showHoveredFolderDockItemPreviewIfPossible(mouseLocation: mouseLocation)
-            }
-            return true
-        }
 
         guard appUnderMouse.dockItemElement != nil else {
             return false

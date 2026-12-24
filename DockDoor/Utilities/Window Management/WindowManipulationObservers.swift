@@ -128,7 +128,6 @@ class WindowManipulationObservers {
         handleNewWindow(for: app.processIdentifier)
 
         if Defaults[.showActiveAppIndicator] {
-            ActiveAppIndicatorCoordinator.shared?.notifyDockItemsChanged()
         }
     }
 
@@ -175,7 +174,6 @@ class WindowManipulationObservers {
         }
 
         if Defaults[.showActiveAppIndicator] {
-            ActiveAppIndicatorCoordinator.shared?.notifyDockItemsChanged()
         }
     }
 
@@ -185,7 +183,6 @@ class WindowManipulationObservers {
             previewCoordinator.hideWindow()
         }
         if Defaults[.showActiveAppIndicator] {
-            ActiveAppIndicatorCoordinator.shared?.handleSpaceChanged()
         }
         debounce(key: "spaceChange") {
             await DebugLogger.measureAsync("updateAllWindowsInCurrentSpace") {
@@ -201,7 +198,6 @@ class WindowManipulationObservers {
         }
 
         DockObserver.activeInstance?.recordAppActivation(app)
-        ActiveAppIndicatorCoordinator.shared?.handleActiveAppChanged(app)
 
         if Self.shouldDismissPreviewOnAppActivation(
             isKeybindSessionActive: previewCoordinator.windowSwitcherCoordinator.isKeybindSessionActive,
@@ -303,7 +299,6 @@ class WindowManipulationObservers {
 
     private func notifyRunningAppDotsIfNeeded() {
         guard Defaults[.showActiveAppIndicator], Defaults[.activeAppIndicatorStyle] == .runningAppDots else { return }
-        ActiveAppIndicatorCoordinator.shared?.notifyWindowsChanged()
     }
 
     func processAXNotification(element: AXUIElement, notificationName: String, app: NSRunningApplication, pid: pid_t) {
@@ -369,7 +364,6 @@ class WindowManipulationObservers {
                 }
             }
             if Defaults[.showActiveAppIndicator] {
-                ActiveAppIndicatorCoordinator.shared?.notifyWindowsChanged()
             }
         case kAXApplicationHiddenNotification:
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
@@ -539,10 +533,6 @@ func axObserverCallback(observer: AXObserver, element: AXUIElement, notification
         {
             observerInstance.processAXNotification(element: element, notificationName: notification, app: app, pid: pid)
             return
-        }
-
-        if notification == kAXWindowMovedNotification || notification == kAXWindowResizedNotification, Defaults[.enableWindowGestures] {
-            WindowSnapRegistry.shared.windowFrameChanged(element)
         }
 
         pendingNotifications[key]?.cancel()
