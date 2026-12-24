@@ -83,4 +83,13 @@ struct SwitcherLayoutTests {
         #expect(layout.index(from: 4, moving: .down) == 6)
         #expect(layout.index(from: 1, moving: .up) == 6)
     }
+
+    @Test func previewsShrinkOnlyWhenTheyDoNotFit() {
+        let screen = CGSize(width: 2560, height: 1410), size = CGSize(width: 300, height: 187.5)
+        #expect(SwitcherLayout.fitting(count: 25, previewSize: size, limit: 5, screen: screen).previewSize == size)
+        let many = SwitcherLayout.fitting(count: 40, previewSize: size, limit: 5, screen: screen)
+        #expect(many.previewSize.width < 300 && many.panelSize.height <= screen.height)
+        let tooMany = SwitcherLayout.fitting(count: 200, previewSize: size, limit: 5, screen: screen)
+        #expect(tooMany.previewSize.width >= SwitcherLayout.minimumPreviewWidth && tooMany.panelSize.height > screen.height)
+    }
 }

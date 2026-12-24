@@ -9,6 +9,7 @@ struct SwitcherLayout: Equatable {
     static let cardSpacing: CGFloat = 24
     static let headerHeight: CGFloat = 35
     static let headerSpacing: CGFloat = 4
+    static let minimumPreviewWidth: CGFloat = 140
     /// From the edge of the visible background to the first card.
     static let contentInset: CGFloat = 16
     /// Transparent margin around the background, so its glass edge is not cut off.
@@ -25,6 +26,16 @@ struct SwitcherLayout: Equatable {
         let margins = 2 * (Self.contentInset + Self.panelMargin)
         let fitting = Int((availableWidth - margins + Self.cardSpacing) / (previewSize.width + Self.cardSpacing))
         columns = max(1, min(limit, fitting))
+    }
+
+    /// Makes the previews smaller step by step until all of them fit on the screen. Below a readable size the list scrolls instead.
+    static func fitting(count: Int, previewSize: CGSize, limit: Int, screen: CGSize) -> SwitcherLayout {
+        var size = previewSize
+        while true {
+            let layout = SwitcherLayout(count: count, previewSize: size, limit: limit, availableWidth: screen.width)
+            if layout.panelSize.height <= screen.height || size.width * 0.9 < minimumPreviewWidth { return layout }
+            size = CGSize(width: size.width * 0.9, height: size.height * 0.9)
+        }
     }
 
     var rows: [Range<Int>] {

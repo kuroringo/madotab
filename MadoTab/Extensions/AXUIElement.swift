@@ -110,52 +110,38 @@ extension AXUIElement {
         try attribute(kAXWindowsAttribute, [AXUIElement].self)
     }
 
-    static func windowsByBruteForce(_ pid: pid_t, app: NSRunningApplication? = nil) -> [AXUIElement] {
-        DebugLogger.measure("windowsByBruteForce", details: "PID: \(pid)") {
-            var token = Data(count: 20)
-            token.replaceSubrange(0 ..< 4, with: withUnsafeBytes(of: pid) { Data($0) })
-            token.replaceSubrange(4 ..< 8, with: withUnsafeBytes(of: Int32(0)) { Data($0) })
-            token.replaceSubrange(8 ..< 12, with: withUnsafeBytes(of: Int32(0x636F_636F)) { Data($0) })
+    /// Accessibility leaves out windows on other Spaces and tabs in the background. They can only be reached by
+    /// trying element numbers one after the other, which grow the longer an app has been running.
+    private static func windows(withIDs wanted: Set<CGWindowID>, of pid: pid_t, app: NSRunningApplication?) -> [AXUIElement] {
+        var token = Data(count: 20)
+        token.replaceSubrange(0 ..< 4, with: withUnsafeBytes(of: pid) { Data($0) })
+        token.replaceSubrange(8 ..< 12, with: withUnsafeBytes(of: Int32(0x636F_636F)) { Data($0) })
 
-            var results: [AXUIElement] = []
-            var consecutiveTimeouts = 0
-            for axId: AXUIElementID in 0 ..< 1000 {
-                if AXResponsiveness.isUnresponsive(pid) { break }
-                token.replaceSubrange(12 ..< 20, with: withUnsafeBytes(of: axId) { Data($0) })
-                guard let el = _AXUIElementCreateWithRemoteToken(token as CFData)?.takeRetainedValue() else {
-                    continue
-                }
-
-                let role: String?
-                do {
-                    role = try el.role()
-                    consecutiveTimeouts = 0
-                } catch {
-                    consecutiveTimeouts += 1
-                    if consecutiveTimeouts >= 2 { break }
-                    continue
-                }
+        var missing = wanted
+        var results: [AXUIElement] = []
+        var consecutiveTimeouts = 0
+        for number: AXUIElementID in 0 ..< 20000 {
+            if missing.isEmpty || AXResponsiveness.isUnresponsive(pid) { break }
+            token.replaceSubrange(12 ..< 20, with: withUnsafeBytes(of: number) { Data($0) })
+            guard let element = _AXUIElementCreateWithRemoteToken(token as CFData)?.takeRetainedValue() else { continue }
+            do {
+                let role = try element.role()
+                consecutiveTimeouts = 0
                 guard role == kAXWindowRole as String else { continue }
-
-                if let app {
-                    let windowID = (try? el.cgWindowId()) ?? 0
-                    let attributes = WindowCandidateAttributes(axWindow: el)
-                    if WindowCandidateDiscriminator.isPotentialAXWindow(
-                        app: app,
-                        level: windowID == 0 ? nil : windowID.cgsLevel(),
-                        attributes: attributes
-                    ) {
-                        results.append(el)
-                    }
-                } else if let subrole = try? el.subrole(),
-                          [kAXStandardWindowSubrole, kAXDialogSubrole].contains(subrole)
-                {
-                    results.append(el)
-                }
+            } catch {
+                consecutiveTimeouts += 1
+                if consecutiveTimeouts >= 2 { break }
+                continue
             }
-            return results
+            guard let id = try? element.cgWindowId(), missing.remove(id) != nil else { continue }
+            if let app, !WindowCandidateDiscriminator.isPotentialAXWindow(app: app, level: id.cgsLevel(), attributes: WindowCandidateAttributes(axWindow: element)) { continue }
+            results.append(element)
         }
+        unreachable.recordFailures(missing)
+        return results
     }
+
+    private static let unreachable = UnreachableWindows()
 
     static func allWindows(_ pid: pid_t, appElement: AXUIElement, app: NSRunningApplication? = nil, cgCandidates: [[String: AnyObject]]? = nil) -> [AXUIElement] {
         guard !AXResponsiveness.isUnresponsive(pid) else { return [] }
@@ -177,18 +163,19 @@ extension AXUIElement {
             let candidates = cgCandidates ?? getCGWindowCandidates(for: pid)
             let knownIDs = Set(set.compactMap { try? $0.cgWindowId() })
             let activeSpaces = currentActiveSpaceIDs()
-            let hasUnreachedWindow = candidates.contains { desc in
+            let unreached = candidates.compactMap { desc -> CGWindowID? in
                 let windowID = CGWindowID((desc[kCGWindowNumber as String] as? NSNumber)?.uint32Value ?? 0)
                 guard (desc[kCGWindowLayer as String] as? NSNumber)?.intValue == 0,
                       !knownIDs.contains(windowID),
                       isValidCGWindowCandidate(windowID, in: candidates)
-                else { return false }
+                else { return nil }
                 let isOnscreen = (desc[kCGWindowIsOnscreen as String] as? NSNumber)?.boolValue ?? false
                 let spaces = Set(windowID.cgsSpaces().map { Int($0) })
-                return isOnscreen || spaces.isEmpty || spaces.isDisjoint(with: activeSpaces)
+                return isOnscreen || spaces.isEmpty || spaces.isDisjoint(with: activeSpaces) ? windowID : nil
             }
-            if hasUnreachedWindow {
-                set.formUnion(windowsByBruteForce(pid, app: app))
+            let wanted = unreachable.worthTrying(Set(unreached))
+            if !wanted.isEmpty {
+                set.formUnion(self.windows(withIDs: wanted, of: pid, app: app))
             }
 
             return Array(set)
@@ -284,5 +271,20 @@ func isAccessibilityReady() -> Bool {
     return windows.contains { element in
         guard let childRole = try? element.role() else { return false }
         return childRole == kAXWindowRole as String
+    }
+}
+
+/// Remembers windows that couldn't be reached, so that helper windows no one can see aren't searched for again and again.
+private final class UnreachableWindows {
+    private static let maxAttempts = 2
+    private let lock = NSLock()
+    private var attempts: [CGWindowID: Int] = [:]
+
+    func worthTrying(_ ids: Set<CGWindowID>) -> Set<CGWindowID> {
+        lock.withLock { ids.filter { attempts[$0, default: 0] < Self.maxAttempts } }
+    }
+
+    func recordFailures(_ ids: Set<CGWindowID>) {
+        lock.withLock { ids.forEach { attempts[$0, default: 0] += 1 } }
     }
 }

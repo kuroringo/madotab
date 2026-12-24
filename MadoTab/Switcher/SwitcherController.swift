@@ -89,11 +89,11 @@ final class SwitcherController {
 
     private func updateLayout() {
         guard let screen else { return }
-        state.layout = SwitcherLayout(
+        state.layout = .fitting(
             count: state.windows.count,
             previewSize: getWindowSize(),
             limit: Defaults[.maxColumns],
-            availableWidth: screen.visibleFrame.width
+            screen: screen.visibleFrame.size
         )
         panel.center(state.layout.panelSize, on: screen)
     }
