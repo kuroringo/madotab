@@ -1,4 +1,4 @@
-import CoreGraphics
+import AppKit
 import Defaults
 @testable import DockDoor
 import Foundation
@@ -72,5 +72,18 @@ struct PreviewImageScalerTests {
 
     @Test func presetsKeepTheSameProportions() {
         #expect(PreviewSize.allCases.allSatisfy { $0.size.width / $0.size.height == 1.6 })
+    }
+}
+
+struct SwitcherColumnLimitTests {
+    @Test(arguments: [2, 3, 6]) func rowsNeverExceedTheLimit(limit: Int) throws {
+        let screen = try #require(NSScreen.screens.first)
+        let (columns, rows) = WindowPreviewHoverContainer.calculateEffectiveMaxColumnsAndRows(
+            bestGuessMonitor: screen, overallMaxDimensions: CGPoint(x: 200, y: 125), dockPosition: .bottom,
+            isWindowSwitcherActive: true, previewMaxColumns: 2, previewMaxRows: 1, switcherMaxRows: limit, totalItems: 20
+        )
+        #expect(columns == limit)
+        let chunks = WindowPreviewHoverContainer.chunkArray(items: Array(0 ..< 20), isHorizontal: true, maxColumns: columns, maxRows: rows, fillToLimit: true)
+        #expect(chunks.allSatisfy { $0.count <= limit } && chunks.joined().count == 20)
     }
 }

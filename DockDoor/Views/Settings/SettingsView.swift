@@ -29,6 +29,8 @@ final class SettingsManager: NSObject, NSWindowDelegate {
 struct SettingsView: View {
     @StateObject private var permissions = PermissionsChecker()
     @Default(.previewWidth) private var previewWidth
+    /// Windows per row: with vertical scrolling this setting limits the columns.
+    @Default(.switcherMaxRows) private var maxColumns
 
     private static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "Unknown"
     private static let repository = URL(string: "https://github.com/ejbills/DockDoor")!
@@ -44,6 +46,10 @@ struct SettingsView: View {
                     ForEach(PreviewSize.allCases, id: \.self) { Text($0.localizedName).tag(Optional($0)) }
                 }
                 .pickerStyle(.segmented)
+                Picker("Max Columns", selection: $maxColumns) {
+                    Text("Automatic").tag(Defaults.Keys.switcherMaxRows.defaultValue)
+                    ForEach(2 ... 6, id: \.self) { Text(verbatim: "\($0)").tag($0) }
+                }
             }
 
             Section("Permissions") {
