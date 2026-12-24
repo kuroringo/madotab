@@ -15,7 +15,7 @@
 		8CEC79C870424F568497244E /* LauncherShortcutResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD29B399A3A1419CB7571988 /* LauncherShortcutResolver.swift */; };
 		70359674D0AD4D3655C1498DA5451CB8 /* StorageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 587ED3B6121663B2F5774BE88E13F6D8 /* StorageTests.swift */; };
 		70359674866115F89C8F4D7F801421D9 /* SwitcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 587ED3B63ED07BFB08E1460B8F18F252 /* SwitcherTests.swift */; };
-		7035967429FD23C42CCC4046AADECBB1 /* ManyWindowsRender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 587ED3B6458CE9D46A9E4E6C95B049FF /* ManyWindowsRender.swift */; };
+		7035967429FD23C42CCC4046AADECBB1 /* SampleRenders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 587ED3B6458CE9D46A9E4E6C95B049FF /* SampleRenders.swift */; };
 		BB0036D02D24AAD20072C61E /* CGPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0036CF2D24AAD10072C61E /* CGPoint.swift */; };
 		BB157B792C0E330100997315 /* WindowUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB157B782C0E330100997315 /* WindowUtil.swift */; };
 		BB157B7B2C0E343000997315 /* SystemPreferencesHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB157B7A2C0E343000997315 /* SystemPreferencesHelper.swift */; };
@@ -81,7 +81,7 @@
 		800055332EFC0DDF005CAB72 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		587ED3B6121663B2F5774BE88E13F6D8 /* StorageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageTests.swift; sourceTree = "<group>"; };
 		587ED3B63ED07BFB08E1460B8F18F252 /* SwitcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitcherTests.swift; sourceTree = "<group>"; };
-		587ED3B6458CE9D46A9E4E6C95B049FF /* ManyWindowsRender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManyWindowsRender.swift; sourceTree = "<group>"; };
+		587ED3B6458CE9D46A9E4E6C95B049FF /* SampleRenders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleRenders.swift; sourceTree = "<group>"; };
 		AA11001122334455AA110100 /* MadoTabTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MadoTabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BB0036CF2D24AAD10072C61E /* CGPoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CGPoint.swift; sourceTree = "<group>"; };
 		BB157B652C0E31CE00997315 /* MadoTab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MadoTab.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -187,7 +187,7 @@
 			children = (
 				587ED3B6121663B2F5774BE88E13F6D8 /* StorageTests.swift */,
 				587ED3B63ED07BFB08E1460B8F18F252 /* SwitcherTests.swift */,
-				587ED3B6458CE9D46A9E4E6C95B049FF /* ManyWindowsRender.swift */,
+				587ED3B6458CE9D46A9E4E6C95B049FF /* SampleRenders.swift */,
 			);
 			path = MadoTabTests;
 			sourceTree = "<group>";
@@ -429,7 +429,7 @@
 			files = (
 				70359674D0AD4D3655C1498DA5451CB8 /* StorageTests.swift in Sources */,
 				70359674866115F89C8F4D7F801421D9 /* SwitcherTests.swift in Sources */,
-				7035967429FD23C42CCC4046AADECBB1 /* ManyWindowsRender.swift in Sources */,
+				7035967429FD23C42CCC4046AADECBB1 /* SampleRenders.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
