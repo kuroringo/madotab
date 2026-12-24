@@ -7,12 +7,20 @@ import Testing
 /// layouts with many windows. Skipped otherwise.
 @MainActor @Suite(.enabled(if: ProcessInfo.processInfo.environment["MADOTAB_RENDER"] != nil))
 struct SampleRenders {
-    private static let titles = ["旅行の計画", "議事録 12月", "写真の整理", "予算 2027", "レシピ集", "読書メモ", "企画書の下書き", "予定表"]
+    private static let samples = [
+        SampleApp("Safari", "/System/Cryptexes/App/System/Applications/Safari.app", title: "京都の紅葉 見頃カレンダー"),
+        SampleApp("メモ", "/System/Applications/Notes.app", title: "レシピ集"),
+        SampleApp("テキストエディット", "/System/Applications/TextEdit.app", title: "議事録 12月.rtf"),
+        SampleApp("プレビュー", "/System/Applications/Preview.app", title: "取扱説明書.pdf"),
+        SampleApp("Finder", "/System/Library/CoreServices/Finder.app", title: "書類"),
+        SampleApp("メール", "/System/Applications/Mail.app", title: "受信"),
+        SampleApp("Safari", "/System/Cryptexes/App/System/Applications/Safari.app", title: "天気予報"),
+        SampleApp("リマインダー", "/System/Applications/Reminders.app", title: "買い物"),
+    ]
 
     @Test(arguments: [8, 40, 80]) func draw(count: Int) throws {
         let folder = try #require(ProcessInfo.processInfo.environment["MADOTAB_RENDER"])
-        let apps = NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular }
-        let windows = (0 ..< count).map { window($0, app: apps[$0 % apps.count]) }
+        let windows = (0 ..< count).map { window($0, app: Self.samples[$0 % Self.samples.count]) }
         let screen = CGSize(width: 2560, height: 1410)
         let state = SwitcherState()
         state.reset(to: windows, selecting: 1)
@@ -29,6 +37,22 @@ struct SampleRenders {
         try #require(bitmap.representation(using: .png, properties: [:])).write(to: URL(fileURLWithPath: folder + "/sample-\(count).png"))
     }
 
+    /// Stands in for a running app, so that the picture doesn't depend on what is open.
+    private final class SampleApp: NSRunningApplication, @unchecked Sendable {
+        private let name: String, path: String
+        let title: String
+
+        init(_ name: String, _ path: String, title: String) {
+            (self.name, self.path, self.title) = (name, path, title)
+            super.init()
+        }
+
+        override var localizedName: String? { name }
+        override var icon: NSImage? { NSWorkspace.shared.icon(forFile: path) }
+        override var bundleIdentifier: String? { nil }
+        override var processIdentifier: pid_t { -1 }
+    }
+
     private struct MadeUpWindow: WindowPropertiesProviding {
         let windowID: CGWindowID
         let frame = CGRect(x: 0, y: 0, width: 960, height: 600)
@@ -39,10 +63,10 @@ struct SampleRenders {
         let windowLayer = 0
     }
 
-    private func window(_ index: Int, app: NSRunningApplication) -> WindowInfo {
+    private func window(_ index: Int, app: SampleApp) -> WindowInfo {
         let element = AXUIElementCreateApplication(app.processIdentifier)
         return WindowInfo(
-            windowProvider: MadeUpWindow(windowID: CGWindowID(index + 1), title: Self.titles[index % Self.titles.count]),
+            windowProvider: MadeUpWindow(windowID: CGWindowID(index + 1), title: app.title),
             app: app, image: page(index), axElement: element, appAxElement: element, closeButton: nil,
             lastAccessedTime: .now, isMinimized: false, isHidden: false, readsAXTitle: false
         )
