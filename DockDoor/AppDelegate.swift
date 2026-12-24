@@ -154,14 +154,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
 
-        if let icon = NSImage(named: .logo) {
-            let iconSize = NSStatusBar.system.thickness * 0.9
-            let resizedIcon = icon.resizedToFit(in: NSSize(width: iconSize, height: iconSize))
-            resizedIcon.isTemplate = true
-            button.image = resizedIcon
-        } else {
-            print("Failed to load icon")
-        }
+        button.image = NSImage(systemSymbolName: "window.vertical.closed", accessibilityDescription: "MadoTab")
 
         button.action = #selector(statusBarButtonClicked(_:))
         button.target = self
