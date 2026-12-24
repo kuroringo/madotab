@@ -1,175 +1,90 @@
-<a id="readme-top"></a>
-
 <div align="center">
+<img src="resources/madotab-icon.png" alt="MadoTab のアイコン" width="128">
 
-<img src="Assets/Assets.xcassets/AppIcon.appiconset/AppIcon-iOS-Default-512x512@1x.png" alt="DockDoor Logo" width="128"/>
+# MadoTab
 
+⌘Tab を、アプリ単位からウインドウ単位に変える Mac 用アプリ
 </div>
 
-<h1 align="center">DockDoor</h1>
+macOS の ⌘Tab はアプリを選ぶもので、同じアプリのウインドウが何枚あっても1つにまとめて表示します。
+MadoTab は、Windows の Alt+Tab のように、開いているウインドウを1枚ずつ縮小画像で並べます。
 
-<div align="center">
+[DockDoor](https://github.com/ejbills/DockDoor) 1.42.7 を土台にした、個人用の改造版です。
 
-<p>
-  <a href="https://github.com/ejbills/DockDoor/releases/latest/download/DockDoor.dmg">
-    <img src="https://img.shields.io/github/downloads/ejbills/DockDoor/latest/total?style=flat&label=Downloads%20%40latest&labelColor=444&logo=hack-the-box&logoColor=white&cacheSeconds=600" alt="Latest downloads">
-  </a>
-  <a href="https://github.com/ejbills/DockDoor/releases">
-    <img src="https://img.shields.io/github/downloads/ejbills/DockDoor/total?label=Total%20Downloads" alt="Total downloads">
-  </a>
-</p>
+## 使い方
 
-![Swift](https://img.shields.io/badge/Swift-FA7343?style=for-the-badge&logo=swift&logoColor=white)
-![XCode](https://img.shields.io/badge/Xcode-007ACC?style=for-the-badge&logo=Xcode&logoColor=white)
-![Git](https://img.shields.io/badge/GIT-E44C30?style=for-the-badge&logo=git&logoColor=white)
-![MacOS](https://img.shields.io/badge/mac%20os-000000?style=for-the-badge&logo=apple&logoColor=white)
+| 操作 | 動き |
+|---|---|
+| ⌘Tab | 一覧を開く。素早く1回押すと、直前のウインドウに切り替わる |
+| ⌘ を押したまま Tab（⇧Tab） | 次（前）のウインドウへ |
+| ⌘ を押したまま矢印キー、マウス | ウインドウを選ぶ |
+| ⌘ を離す | 選んだウインドウに切り替える |
+| Esc | 切り替えずに閉じる |
 
-**Every window, one hover away.**
+設定は、メニューバーの窓のアイコンから開きます。
 
-Live window previews, Alt+Tab switching and keyboard controls for the Dock you already have.
+- ログイン時に起動
+- プレビューサイズ：小さい、中くらい、大きい
+- 最大列数：横に並べる数の上限（自動、2〜6）
 
-</div>
+## 必要なもの
 
-![DockDoor showing four Chrome windows as live previews above the Dock](resources/web/previews-poster.webp)
+- Apple Silicon の Mac
+- 「アクセシビリティ」と「画面収録」の許可（macOS の版によって、設定画面での名前が少し違います）
 
-## Table of Contents
+⌘Tab を受け取ってウインドウを前に出すために前者を、縮小画像を作るために後者を使います。
 
-  <ol>
-    <li><a href="#about-the-project">About The Project</a></li>
-    <li><a href="#install">Install</a></li>
-    <li><a href="#features">Features</a></li>
-    <li><a href="#privacy">Privacy</a></li>
-    <li><a href="#dockdoor-pro">DockDoor Pro</a></li>
-    <li><a href="#works-with-dockdoor">Works with DockDoor</a></li>
-    <li><a href="#contributing">Contributing</a></li>
-    <li><a href="#license">License</a></li>
-  </ol>
+## プライバシー
 
-## About The Project
+- **通信**：アプリが自分から通信することはありません。自動更新もありません。
+- **キー入力**：文字キーを受け取るのは、⌘ を押している間と、一覧が出ている間だけです。それ以外の間は受け取り口を閉じるので、macOS から渡されません。`swift scripts/list-taps.swift 60` で、受け取り口の開閉を外から確かめられます。
+- **ウインドウの画像**：メモリに置くだけで、ファイルには残しません。
+- **ウインドウの題名**：並び順を覚えるために Mac の中へ保存し、24時間で消します。
 
-**DockDoor** brings window previews to the macOS Dock, the way Windows and Linux have had them for years. Hover an app in the Dock to see all of its open windows as live thumbnails, then click one to switch to it, or close, minimize and quit it right from the preview.
+## ビルド
 
-It doesn't replace the Dock. DockDoor is a small native app that runs from the menu bar and adds to the Dock that ships with macOS, in Liquid Glass on macOS 26 and later.
+Xcode 27 以降が必要です。
 
-See it in motion at **[dockdoor.net](https://dockdoor.net)**.
+```sh
+scripts/build-private.sh   # build/MadoTab.app ができる
+```
 
-<p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
+署名には、スクリプトに書いた Developer ID を使います。
+同じ署名でビルドすれば、入れ替えても許可は引き継がれます。
 
-## Install
+## DockDoor からの変更点
 
-- **[Download DockDoor.dmg](https://github.com/ejbills/DockDoor/releases/latest/download/DockDoor.dmg)**
-- Or with Homebrew: `brew install --cask dockdoor`
+削除した機能：
 
-Free for macOS 13 Ventura and later, on Apple silicon and Intel. Notarized by Apple, and it keeps itself up to date.
+- ジェスチャー、ウィジェット、音楽、カレンダー、Dock の固定、使用中アプリの印
+- ほかのアプリからウインドウの画像を取り出せた AppleScript の窓口
+- 自動更新（Sparkle）と、DockDoor Pro の案内
+- 設定画面の大半（1枚に作り直し）
 
-Only download DockDoor from [dockdoor.net](https://dockdoor.net) or this repository's [releases](https://github.com/ejbills/DockDoor/releases).
+Dock のプレビューと、純正の ⌘Tab に重ねる表示は、コードが切り替え処理とつながっているため一部を残し、オフに固定しています。
 
-<p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
+変更した動き：
 
-## Features
+- 一覧は待ち時間なし、動きの演出なしで開きます。
+- 画像は、撮った時点で表示サイズまで縮めて持ちます。
+- 一覧が出ている間は、関係のないキーを裏のアプリに渡しません（⌘Q で裏のアプリが終了するのを防ぐため）。
 
-### Dock previews
+## 本家の修正を取り込む
 
-Hover any app in the Dock to see its windows, including ones on other desktops, other displays, and minimized or hidden ones. Each preview has close, minimize, full screen and quit buttons, and a middle-click closes a window without switching to it.
+必要な修正だけを取り込みます。
 
-![A Dock preview with window controls above each thumbnail](resources/web/layout-default.webp)
+```sh
+git fetch upstream --tags
+git cherry-pick -x <コミット>
+```
 
-### Alt+Tab for every window
+本家をまるごと取り込むと、削除した機能が戻ることがあります。
+表示名の「MadoTab」は、ビルドの最後に `scripts/rename-strings.py` が差し替えます。
+ソースの文言は「DockDoor」のままなので、取り込むときに衝突しにくくなっています。
 
-Hold <kbd>⌥</kbd> and press <kbd>Tab</kbd> to see every open window, not just every app. Press <kbd>Tab</kbd> to move through them and release to switch. Type to search, or change the shortcut in Settings.
+## ライセンスと謝辞
 
-![The window switcher showing four windows](resources/web/switcher.webp)
+ライセンスは、DockDoor と同じ [GPL-3.0](LICENSE) です。
 
-### Command-Tab, with windows
-
-While you hold <kbd>⌘</kbd> and <kbd>Tab</kbd>, DockDoor shows the highlighted app's windows above the built-in app switcher, so you can pick a specific window.
-
-![Command-Tab with window previews above it](resources/web/cmd-tab.webp)
-
-### Folders, widgets and more
-
-<table>
-  <tr>
-    <td width="50%"><img src="resources/web/folder-pop.webp" alt="A Dock folder opened as a sortable list of files"><br><b>Folder Pop</b><br>Hover a folder in the Dock to see, sort and open what's inside.</td>
-    <td width="50%"><img src="resources/web/music-widget-poster.webp" alt="A music player shown when hovering an app that's playing audio"><br><b>Music controls</b><br>Hover an app that's playing audio for a player instead of thumbnails, with synced lyrics for Spotify and Apple Music.</td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="resources/web/compact-list.webp" alt="Four windows shown as a compact list of titles"><br><b>Compact list</b><br>Show an app's windows as a list of titles, all the time or once it has a lot of them.</td>
-    <td width="50%"><img src="resources/web/large-previews.webp" alt="Four large window previews in a two by two grid"><br><b>Large previews</b><br>Make thumbnails bigger to tell similar windows apart.</td>
-  </tr>
-</table>
-
-Plus:
-
-- **Gestures:** swipe two fingers on a preview to minimize or maximize a window, scroll on a Dock icon to show or hide an app, or shake a preview to minimize everything else.
-- **Quick quit:** hold <kbd>⌘</kbd> and right-click a Dock icon to quit the app, or add <kbd>⌥</kbd> to force quit.
-- **Calendar:** hover Calendar to see the rest of today's events.
-- **AppleScript and CLI:** control previews, the switcher and windows from scripts. See the [docs](https://dockdoor.net/docs).
-
-### Make it look like yours
-
-Choose Liquid Glass (macOS 26 and later), frosted or clear, and set the preview size, spacing, corners and where the window controls sit.
-
-<table>
-  <tr>
-    <td width="50%"><img src="resources/web/layout-embedded.webp" alt="Dock preview with controls floating on each window"></td>
-    <td width="50%"><img src="resources/web/settings-appearance.webp" alt="DockDoor's Appearance settings"></td>
-  </tr>
-</table>
-
-<p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
-
-## Privacy
-
-Nothing leaves your Mac. DockDoor has no servers to send anything to: no analytics, no usage tracking and no crash reporters. Debug logs are written locally and go nowhere unless you export them yourself.
-
-<p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
-
-## DockDoor Pro
-
-<a href="https://pro.dockdoor.net"><img src="resources/pro/scene-previews.webp" alt="DockDoor Pro"/></a>
-
-**DockDoor Free has no paywall and never will.** Every feature in this repo is free, forever.
-
-**[DockDoor Pro](https://pro.dockdoor.net)** is a separate paid app from the same developer. It replaces the macOS Dock with its own, and buying it is the best way to support DockDoor Free:
-
-- Spring magnification at your display's full refresh rate
-- Folders that fan out, a drag-and-drop file tray with AirDrop, and right-click quick actions
-- Liquid Glass, frosted or clear materials, profiles, and a different Dock on every display
-- Its own window previews and a full Alt+Tab replacement
-- A widget marketplace with clock, weather, battery, now playing and community widgets
-
-$20 one-time for 3 Macs. No subscription, 14-day money-back guarantee. If you use Pro, you don't need DockDoor Free.
-
-<p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
-
-## Works with DockDoor
-
-<a href="https://parall.app"><img src="resources/web/parall-icon.webp" alt="Parall" width="64" align="left"/></a>
-
-**[Parall](https://parall.app)** runs multiple independent instances of the same Mac app, each with its own name and Dock icon. DockDoor and DockDoor Pro recognize apps opened through Parall, so each instance gets its own previews. DockDoor is listed as developer-supported on [Parall's compatibility list](https://parall.app/compatibility/).
-
-<br clear="left"/>
-
-More at [dockdoor.net/works-with](https://dockdoor.net/works-with).
-
-<p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
-
-## Contributing
-
-DockDoor is written almost entirely by one developer, with fixes, features and translations from the open-source community.
-
-- 📖 Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request
-- ⭐ [Star it on GitHub](https://github.com/ejbills/DockDoor) to help other people find it
-- 🐛 [Report a bug or ask for a feature](https://github.com/ejbills/DockDoor/issues)
-- 🌍 [Translate it on Crowdin](https://crowdin.com/project/dockdoor)
-- 💬 [Join the Discord](https://discord.gg/TZeRs73hFb)
-- ❤️ [Support development](https://dockdoor.net/donate)
-
-<p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
-
-## License
-
-This project is licensed under the GNU General Public License v3.0 - see the [LICENSE](LICENSE) file for details.
-
-<p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
+ウインドウを集めて前に出す仕組みは、[ejbills](https://github.com/ejbills) さんと DockDoor に貢献された方々が作ったものです。
+MadoTab での変更は、Claude を使って行いました。
