@@ -75,8 +75,7 @@ private struct SwitcherCard: View, Equatable {
     }
 
     private var header: some View {
-        HStack(spacing: 4) {
-            Spacer(minLength: 8)
+        HStack(spacing: 6) {
             if let icon = window.app.icon {
                 let size: CGFloat = subtitle == nil ? 20 : SwitcherLayout.headerHeight
                 Image(nsImage: icon)
@@ -93,10 +92,9 @@ private struct SwitcherCard: View, Equatable {
                 }
             }
             .lineLimit(1)
-            .padding(.trailing, 8)
         }
-        .padding(.horizontal, 3)
-        .frame(height: SwitcherLayout.headerHeight)
+        .padding(.horizontal, 8)
+        .frame(width: previewSize.width, height: SwitcherLayout.headerHeight, alignment: .leading)
     }
 
     @ViewBuilder
