@@ -161,7 +161,7 @@ class PreviewStateCoordinator: ObservableObject {
 
         if !oldSwitcherState, windowSwitcherActive {
             hasMovedSinceOpen = false
-            initialHoverLocation = nil
+            initialHoverLocation = NSEvent.mouseLocation
         }
         if oldSwitcherState, !windowSwitcherActive {
             panelHeightBudget = nil
