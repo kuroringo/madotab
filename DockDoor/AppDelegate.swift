@@ -1,7 +1,6 @@
 import ApplicationServices
 import Cocoa
 import Defaults
-import Sparkle
 import SwiftUI
 
 class AppDelegate: NSObject, NSApplicationDelegate {
@@ -15,13 +14,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var dockLocker: DockLocker?
     private var statusBarItem: NSStatusItem?
     private let windowActionsMenu = WindowActionsMenuController()
-    private var updaterController: SPUStandardUpdaterController
-    @ObservedObject var updaterState: UpdaterState
-
-    var updater: SPUUpdater {
-        updaterController.updater
-    }
-
     #if DEBUG
         private var debugHarness: DebugTestHarness?
     #endif
@@ -30,20 +22,17 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var settingsManager: SettingsManager?
 
     override init() {
-        let state = UpdaterState()
-        updaterState = state
-
-        let anUpdaterController = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: state, userDriverDelegate: nil)
-        updaterController = anUpdaterController
-
-        state.updater = anUpdaterController.updater
-
         super.init()
 
-        settingsManager = SettingsManager(updaterState: state)
+        settingsManager = SettingsManager()
     }
 
     func applicationDidFinishLaunching(_ aNotification: Notification) {
+        #if DEBUG
+            // Unit tests are hosted in the app; don't show windows or install event taps for them.
+            if ProcessInfo.processInfo.environment.keys.contains(where: { $0.hasPrefix("XCTest") }) { return }
+        #endif
+
         applyAppearanceMode(Defaults[.appAppearanceMode])
 
         reconcileImagePreviewWithPermission()
@@ -72,7 +61,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             removeMenuBar()
         }
 
-        MediaRemoteService.shared.activate()
+        WindowOrderPersistence.purgeExpired()
         ScreenReservations.shared.start()
 
         if !Defaults[.launched] {
@@ -104,11 +93,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             NSScreen.migrateScreenIdentifier(.pinnedScreenIdentifier)
             if Defaults[.enableDockLocking] {
                 dockLocker = DockLocker()
-            }
-
-            if updater.automaticallyChecksForUpdates {
-                print("AppDelegate: Automatic updates enabled, checking in background.")
-                updater.checkForUpdatesInBackground()
             }
         }
 
@@ -203,7 +187,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         actionsItem.submenu = windowActionsMenu.menu
         menu.addItem(actionsItem)
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(NSMenuItem(title: String(localized: "Check for Updates…"), action: #selector(checkForUpdatesWrapper), keyEquivalent: ""))
         menu.addItem(NSMenuItem(title: String(localized: "Support DockDoor"), action: #selector(openDonationPage), keyEquivalent: ""))
         menu.addItem(NSMenuItem(title: String(localized: "Get DockDoor Pro…"), action: #selector(openProPage), keyEquivalent: ""))
         menu.addItem(NSMenuItem(title: String(localized: "Leave a Review"), action: #selector(openReviewPage), keyEquivalent: ""))
@@ -231,10 +214,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func restartAppWrapper() {
         restartApp()
-    }
-
-    @objc private func checkForUpdatesWrapper() {
-        updater.checkForUpdates()
     }
 
     @objc private func openDonationPage() {

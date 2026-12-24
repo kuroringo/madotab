@@ -13,15 +13,32 @@ enum WindowOrderPersistence {
         }
     }
 
+    /// Window titles can contain personal information, so entries not used within this period are never kept on disk.
+    static let retention: TimeInterval = 24 * 60 * 60
+
     private static let lock = NSLock()
     private static var cache: [String: PersistedWindowEntry]?
+
+    static func unexpired(_ entries: [PersistedWindowEntry], now: Date = .now) -> [PersistedWindowEntry] {
+        let cutoff = now.addingTimeInterval(-retention)
+        return entries.filter { $0.lastAccessedTime >= cutoff }
+    }
+
+    /// Drops expired titles from disk at launch, independently of whether window order is ever restored.
+    static func purgeExpired() {
+        let entries = Defaults[.persistedWindowOrder]
+        let kept = unexpired(entries)
+        if kept.count != entries.count {
+            Defaults[.persistedWindowOrder] = kept
+        }
+    }
 
     static func getPersistedTimestamp(bundleIdentifier: String, windowTitle: String?) -> PersistedWindowEntry? {
         lock.lock()
         defer { lock.unlock() }
 
         if cache == nil {
-            let entries = Defaults[.persistedWindowOrder]
+            let entries = unexpired(Defaults[.persistedWindowOrder])
             cache = Dictionary(entries.map { ($0.key, $0) }, uniquingKeysWith: { first, _ in first })
             DebugLogger.log("WindowOrderPersistence", details: "Loaded \(entries.count) persisted entries")
         }
@@ -46,7 +63,7 @@ enum WindowOrderPersistence {
 
         var seenKeys = Set<String>()
         var dedupedEntries: [PersistedWindowEntry] = []
-        let sortedByRecent = entries.sorted { $0.lastAccessedTime > $1.lastAccessedTime }
+        let sortedByRecent = unexpired(entries).sorted { $0.lastAccessedTime > $1.lastAccessedTime }
 
         for entry in sortedByRecent {
             if !seenKeys.contains(entry.key) {

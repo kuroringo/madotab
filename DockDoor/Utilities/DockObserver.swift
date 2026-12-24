@@ -155,11 +155,6 @@ final class DockObserver {
         Defaults[.titleBarScrollCenteredWindowSizingMode]
     }
 
-    @MainActor private static func isSpecialControlsApp(_ bundleId: String?) -> Bool {
-        (bundleId == calendarAppIdentifier && Defaults[.enableCalendarWidget]) ||
-            (isMediaApp(bundleId) && Defaults[.enableMediaWidget])
-    }
-
     init(previewCoordinator: SharedPreviewWindowCoordinator) {
         self.previewCoordinator = previewCoordinator
         DockObserver.activeInstance = self
@@ -416,26 +411,7 @@ final class DockObserver {
 
         guard Defaults[.enableDockPreviews] else { return }
 
-        if case let .notRunning(bundleIdentifier) = appUnderMouseElement.status {
-            if canShowSpecialPreview(forNotRunningBundleIdentifier: bundleIdentifier) {
-                let mouseScreen = NSScreen.screenFromQuartzPoint(currentMouseLocation)
-                let convertedMouseLocation = DockObserver.nsPointFromCGPoint(currentMouseLocation, forScreen: mouseScreen)
-                let appName = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleIdentifier)
-                    .flatMap { Bundle(url: $0) }
-                    .flatMap { $0.infoDictionary?["CFBundleDisplayName"] as? String ?? $0.infoDictionary?["CFBundleName"] as? String }
-                    ?? MediaRemoteService.shared.activeAppName
-                    ?? "Unknown"
-                previewCoordinator.showWindow(
-                    appName: appName,
-                    windows: [],
-                    mouseLocation: convertedMouseLocation,
-                    mouseScreen: mouseScreen,
-                    dockItemElement: dockItemElement,
-                    overrideDelay: overrideDelay,
-                    onWindowTap: { [weak self] in self?.hideWindowAndResetLastApp() },
-                    bundleIdentifier: bundleIdentifier
-                )
-            }
+        if case .notRunning = appUnderMouseElement.status {
             return
         }
 
@@ -493,16 +469,12 @@ final class DockObserver {
         let convertedMouseLocation = DockObserver.nsPointFromCGPoint(currentMouseLocation, forScreen: mouseScreen)
         let screenOrigin = mouseScreen.frame.origin
         let currentAppPID = currentApp.processIdentifier
-        let currentAppBundleId = currentApp.bundleIdentifier
 
         if cachedWindows.isEmpty, Defaults[.showWindowlessAppsInDockPreview] {
             cachedWindows = [WindowInfo.windowlessEntry(for: currentApp)]
         }
 
-        let shouldShowCachedPreview = !cachedWindows.isEmpty ||
-            (Self.isSpecialControlsApp(currentApp.bundleIdentifier) && Defaults[.showSpecialAppControls])
-
-        if shouldShowCachedPreview {
+        if !cachedWindows.isEmpty {
             previewCoordinator.showWindow(
                 appName: currentAppInfo.localizedName ?? "Unknown",
                 windows: cachedWindows,
@@ -554,11 +526,7 @@ final class DockObserver {
                     let dockPosition = DockUtils.getDockPosition()
                     guard let monitor = screenOrigin.screen() else { return }
 
-                    if freshWindows.isEmpty {
-                        if !Self.isSpecialControlsApp(currentAppBundleId) || !Defaults[.showSpecialAppControls] {
-                            return
-                        }
-                    }
+                    if freshWindows.isEmpty { return }
 
                     let didMerge = previewCoordinator.mergeWindowsIfNeeded(
                         currentAppPID,
@@ -1070,11 +1038,7 @@ final class DockObserver {
         switch appUnderMouse.status {
         case .success, .unresolvedInstance:
             break
-        case let .notRunning(bundleIdentifier):
-            guard canShowSpecialPreview(forNotRunningBundleIdentifier: bundleIdentifier) else {
-                return false
-            }
-        case .notFound:
+        case .notRunning, .notFound:
             return false
         }
 
@@ -1086,19 +1050,6 @@ final class DockObserver {
             )
         }
         return true
-    }
-
-    private func canShowSpecialPreview(forNotRunningBundleIdentifier bundleIdentifier: String) -> Bool {
-        guard Defaults[.showSpecialAppControls] else { return false }
-
-        let isCalendar = bundleIdentifier == calendarAppIdentifier && Defaults[.enableCalendarWidget]
-        let mr = MediaRemoteService.shared
-        let mediaSourceMatches = mr.matchesMediaSource(bundleIdentifier: bundleIdentifier)
-        let isActiveMedia = mediaSourceMatches
-            && Defaults[.enableMediaWidget]
-            && (!mr.isUniversalSource || Defaults[.mediaDetectionMode] == .universal)
-
-        return isCalendar || isActiveMedia
     }
 
     private func modifierFlagsExactlyMatch(_ flags: CGEventFlags, _ expectedModifier: CGEventFlags) -> Bool {
@@ -1267,24 +1218,7 @@ final class DockObserver {
                     bundleIdentifier: app.bundleIdentifier
                 )
             } catch {
-                // If we can't get windows, still show the preview for special apps if enabled
-                if Self.isSpecialControlsApp(app.bundleIdentifier), Defaults[.showSpecialAppControls] {
-                    let mouseScreen = NSScreen.screenFromQuartzPoint(currentMouseLocation)
-                    let convertedMouseLocation = DockObserver.nsPointFromCGPoint(currentMouseLocation, forScreen: mouseScreen)
-
-                    previewCoordinator.showWindow(
-                        appName: app.localizedName ?? "Unknown",
-                        windows: [],
-                        mouseLocation: convertedMouseLocation,
-                        mouseScreen: mouseScreen,
-                        dockItemElement: dockItemElement,
-                        overrideDelay: true,
-                        onWindowTap: { [weak self] in
-                            self?.hideWindowAndResetLastApp()
-                        },
-                        bundleIdentifier: app.bundleIdentifier
-                    )
-                }
+                DebugLogger.log("DockObserver", details: "Failed to fetch windows for dock click: \(error)")
             }
         }
     }
@@ -1323,13 +1257,6 @@ final class DockObserver {
             return true
         }
 
-        if app.bundleIdentifier == spotifyAppIdentifier || app.bundleIdentifier == appleMusicAppIdentifier {
-            if Defaults[.dockIconMediaScrollBehavior] == .adjustVolume {
-                handleVolumeScroll(deltaY: normalizedDeltaY)
-                return true
-            }
-        }
-
         let now = Date()
         guard now.timeIntervalSince(lastDockScrollActionTime) >= dockScrollActionDebounceInterval else {
             return true // Still consume the event during debounce
@@ -1343,13 +1270,6 @@ final class DockObserver {
         }
 
         return true
-    }
-
-    private func handleVolumeScroll(deltaY: Double) {
-        let sensitivity: Float = 0.015
-        let current = AudioDeviceManager.getSystemVolume()
-        let newVolume = max(0, min(1, current + Float(deltaY) * sensitivity))
-        AudioDeviceManager.setSystemVolume(newVolume)
     }
 
     private func activateApp(_ app: NSRunningApplication) {

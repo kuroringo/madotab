@@ -51,7 +51,6 @@ struct SettingsMockPreview: View {
                 dockItemElement: nil,
                 windowSwitcherCoordinator: coordinator,
                 mockPreviewActive: true,
-                updateAvailable: false,
                 hasScreenRecordingPermission: true
             )
             .allowsHitTesting(false)

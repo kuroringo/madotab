@@ -4,7 +4,6 @@ import SwiftUI
 struct DockScrollGestureSection: View {
     @Default(.enableDockScrollGesture) var enableDockScrollGesture
     @Default(.dockIconScrollBehavior) var dockIconScrollBehavior
-    @Default(.dockIconMediaScrollBehavior) var dockIconMediaScrollBehavior
 
     var body: some View {
         SettingsSection("Dock Icon Scroll Gesture") {
@@ -21,14 +20,6 @@ struct DockScrollGestureSection: View {
                     }
                 }
                 .settingsSearchTarget("gestures.dockIconScroll")
-
-                Picker("Music & Spotify dock icon scroll:", selection: $dockIconMediaScrollBehavior) {
-                    ForEach(DockIconMediaScrollBehavior.allCases, id: \.self) { behavior in
-                        Text(behavior.localizedName).tag(behavior)
-                    }
-                }
-                .settingsSearchTarget("gestures.musicScroll")
-                .settingsAnnotation("Only applies when scrolling directly on Apple Music or Spotify dock icons.")
             }
         }
     }

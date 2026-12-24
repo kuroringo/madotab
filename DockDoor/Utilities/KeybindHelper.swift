@@ -498,14 +498,27 @@ class KeybindHelper {
     private var switcherSessionActive: Bool = false
     private var activeSessionKeybind: UserKeyBind = Defaults[.UserKeybind]
 
+    /// Always on, but only receives modifier key changes.
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
+
+    /// Receives keys and clicks. Disabled unless a shortcut modifier is held or a preview is on screen,
+    /// so ordinary typing is never delivered to this process.
+    private var keyTap: CFMachPort?
+    private var keyTapRunLoopSource: CFRunLoopSource?
+    /// Only touched on `EventTapThread.shared`.
+    private var isKeyTapEnabled = false
+    private var latestFlags: CGEventFlags = []
+
     private var monitorTimer: Timer?
     private var unmanagedEventTapUserInfo: Unmanaged<KeybindHelperUserInfo>?
     private var trackpadSwipeTrigger: TrackpadSwipeTrigger?
 
     init(previewCoordinator: SharedPreviewWindowCoordinator) {
         self.previewCoordinator = previewCoordinator
+        previewCoordinator.onTapVisibilityChange = { [weak self] in
+            EventTapThread.shared.perform { self?.updateKeyTap() }
+        }
         setupEventTap()
         startMonitoring()
         if Defaults[.enableWindowSwitcher], Defaults[.enableTrackpadSwitcherSwipe] {
@@ -578,12 +591,17 @@ class KeybindHelper {
         return Unmanaged<KeybindHelperUserInfo>.fromOpaque(refcon).takeUnretainedValue().instance.handleEvent(proxy: proxy, type: type, event: event)
     }
 
+    private static let keyTapCallback: CGEventTapCallBack = { proxy, type, event, refcon in
+        guard let refcon else { return Unmanaged.passUnretained(event) }
+        return Unmanaged<KeybindHelperUserInfo>.fromOpaque(refcon).takeUnretainedValue().instance.handleKeyTapEvent(proxy: proxy, type: type, event: event)
+    }
+
     private func setupEventTap() {
         guard eventTap == nil, DockObserver.canPostEvents else { return }
 
-        let eventMask = (1 << CGEventType.keyDown.rawValue) |
+        let eventMask = 1 << CGEventType.flagsChanged.rawValue
+        let keyEventMask = (1 << CGEventType.keyDown.rawValue) |
             (1 << CGEventType.keyUp.rawValue) |
-            (1 << CGEventType.flagsChanged.rawValue) |
             (1 << CGEventType.leftMouseDown.rawValue)
 
         let userInfo = KeybindHelperUserInfo(instance: self)
@@ -613,9 +631,92 @@ class KeybindHelper {
             EventTapThread.shared.add(runLoopSource)
             CGEvent.tapEnable(tap: newEventTap, enable: true)
         }
+
+        guard let newKeyTap = CGEvent.tapCreate(
+            tap: .cgSessionEventTap,
+            place: .headInsertEventTap,
+            options: .defaultTap,
+            eventsOfInterest: CGEventMask(keyEventMask),
+            callback: KeybindHelper.keyTapCallback,
+            userInfo: retainedUserInfo.toOpaque()
+        ) else {
+            print("Failed to create key tap")
+            return
+        }
+        // Taps start enabled; turn it off before it is attached.
+        CGEvent.tapEnable(tap: newKeyTap, enable: false)
+        keyTap = newKeyTap
+        keyTapRunLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, newKeyTap, 0)
+        if let keyTapRunLoopSource {
+            EventTapThread.shared.add(keyTapRunLoopSource)
+        }
+        EventTapThread.shared.perform { [weak self] in
+            self?.isKeyTapEnabled = false
+            self?.updateKeyTap()
+        }
+    }
+
+    // MARK: - Key tap gating (event tap thread only)
+
+    private var wantsKeyEvents: Bool {
+        if switcherSessionActive || DockObserver.isCmdTabSwitcherActive || previewCoordinator.tapSnapshot.isVisible { return true }
+        if Defaults[.enableCmdTabEnhancements], latestFlags.contains(.maskCommand) { return true }
+        guard Defaults[.enableWindowSwitcher] else { return false }
+
+        return Self.holdsShortcutModifiers(latestFlags, for: [Defaults[.UserKeybind]] + alternateKeybinds().map(\.keybind))
+    }
+
+    /// A shortcut without modifiers can only be noticed by receiving every key, so it always matches.
+    static func holdsShortcutModifiers(_ flags: CGEventFlags, for keybinds: [UserKeyBind]) -> Bool {
+        let shortcutModifiers: CGEventFlags = [.maskAlternate, .maskControl, .maskCommand]
+        return keybinds.contains { keybind in
+            flags.isSuperset(of: CGEventFlags(rawValue: UInt64(keybind.modifierFlags)).intersection(shortcutModifiers))
+        }
+    }
+
+    private func updateKeyTap() {
+        guard let keyTap else { return }
+        let shouldEnable = wantsKeyEvents
+        guard shouldEnable != isKeyTapEnabled else { return }
+        isKeyTapEnabled = shouldEnable
+        CGEvent.tapEnable(tap: keyTap, enable: shouldEnable)
+
+        // The key-up of a non-modifier backward key may no longer arrive.
+        if !shouldEnable, Self.eventFlagForKeyCode(Defaults[.switcherBackwardKeyCode]) == nil {
+            Task { @MainActor [weak self] in
+                self?.isShiftKeyPressedGeneral = false
+                self?.cancelHeldKeyRepeatTask()
+            }
+        }
+    }
+
+    private func handleKeyTapEvent(proxy: CGEventTapProxy, type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
+        if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+            // Also delivered when we disable the tap ourselves, so only re-enable it if keys are still wanted.
+            if DockObserver.isCmdTabSearchSession {
+                DispatchQueue.main.async { DockObserver.activeInstance?.endCmdTabSearchSession(keepSwallowingKeys: true) }
+            }
+            isKeyTapEnabled = false
+            updateKeyTap()
+            return Unmanaged.passUnretained(event)
+        }
+
+        latestFlags = event.flags
+        guard wantsKeyEvents else {
+            updateKeyTap()
+            return Unmanaged.passUnretained(event)
+        }
+        let result = handleEvent(proxy: proxy, type: type, event: event)
+        updateKeyTap()
+        return result
     }
 
     private func removeEventTap() {
+        if let keyTap {
+            EventTapThread.shared.remove(keyTap, source: keyTapRunLoopSource)
+        }
+        keyTap = nil
+        keyTapRunLoopSource = nil
         if let eventTap {
             let userInfo = unmanagedEventTapUserInfo
             EventTapThread.shared.remove(eventTap, source: runLoopSource) { userInfo?.release() }
@@ -635,6 +736,8 @@ class KeybindHelper {
 
         switch type {
         case .flagsChanged:
+            latestFlags = event.flags
+            defer { updateKeyTap() }
             let keyBoardShortcutSaved = sessionKeybind()
             let (currentSwitcherModifierIsPressed, currentShiftState) = updateModifierStatesFromFlags(event: event, keyBoardShortcutSaved: keyBoardShortcutSaved)
 
@@ -689,15 +792,6 @@ class KeybindHelper {
             let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
             let flags = event.flags
             let shouldRouteCmdTabToWindowSwitcher = isCmdTabWindowSwitcherKeybind(keyCode: keyCode, flags: flags)
-
-            // Consume bare spacebar for a visible media preview so it doesn't also reach the focused app and double-toggle playback.
-            if keyCode == Int64(kVK_Space),
-               event.getIntegerValueField(.keyboardEventAutorepeat) == 0,
-               !flags.hasSuperfluousModifiers(),
-               MediaKeyboardShortcutCoordinator.shared.handleSpaceKeyDown()
-            {
-                return nil
-            }
 
             let backwardKeyCode = Defaults[.switcherBackwardKeyCode]
             if Self.eventFlagForKeyCode(backwardKeyCode) == nil,

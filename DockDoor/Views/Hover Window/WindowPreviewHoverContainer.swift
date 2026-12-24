@@ -4,13 +4,10 @@ import ScreenCaptureKit
 import SwiftUI
 
 enum FlowItem: Hashable, Identifiable {
-    case embedded
     case window(Int)
 
     var id: String {
         switch self {
-        case .embedded:
-            "embedded"
         case let .window(index):
             "window-\(index)"
         }
@@ -56,8 +53,6 @@ struct WindowPreviewHoverContainer: View {
     let dockItemElement: AXUIElement?
     let dockItemFrameOverride: CGRect?
     var mockPreviewActive: Bool
-    let updateAvailable: Bool
-    let embeddedContentType: EmbeddedContentType
     let hasScreenRecordingPermission: Bool
 
     @ObservedObject var previewStateCoordinator: PreviewStateCoordinator
@@ -130,8 +125,6 @@ struct WindowPreviewHoverContainer: View {
          dockItemFrameOverride: CGRect? = nil,
          windowSwitcherCoordinator: PreviewStateCoordinator,
          mockPreviewActive: Bool,
-         updateAvailable: Bool,
-         embeddedContentType: EmbeddedContentType = .none,
          hasScreenRecordingPermission: Bool)
     {
         self.appName = appName
@@ -143,33 +136,7 @@ struct WindowPreviewHoverContainer: View {
         self.dockItemFrameOverride = dockItemFrameOverride
         previewStateCoordinator = windowSwitcherCoordinator
         self.mockPreviewActive = mockPreviewActive
-        self.updateAvailable = updateAvailable
-        self.embeddedContentType = embeddedContentType
         self.hasScreenRecordingPermission = hasScreenRecordingPermission
-    }
-
-    private var minimumEmbeddedWidth: CGFloat {
-        let calculatedDimensionsMap = previewStateCoordinator.dimensionState.windowDimensionsMap
-
-        guard !calculatedDimensionsMap.isEmpty else {
-            let fallback = MediaControlsLayout.embeddedArtworkSize + MediaControlsLayout.artworkTextSpacing + 165
-            return shouldUseCompactMode ? previewWidth : fallback
-        }
-
-        var minWidth = 0.0
-
-        for dimension in calculatedDimensionsMap {
-            let width = dimension.value.size.width
-            if minWidth == 0 || width < minWidth {
-                minWidth = width
-            }
-        }
-
-        if shouldUseCompactMode {
-            return previewWidth
-        }
-
-        return minWidth
     }
 
     private var shouldUseCompactMode: Bool {
@@ -445,11 +412,8 @@ struct WindowPreviewHoverContainer: View {
                         }
                         .contentShape(Rectangle())
 
-                        let shouldShowUpdateElements = updateAvailable && !mockPreviewActive
-
                         Group {
-                            update(shouldShowUpdateElements)
-                            massOperations(hoveringAppIcon && !updateAvailable && showMassActionButtons)
+                            massOperations(hoveringAppIcon && showMassActionButtons)
                         }
                         .padding(.leading, 4)
                     }
@@ -481,11 +445,8 @@ struct WindowPreviewHoverContainer: View {
                         }
                         .contentShape(Rectangle())
 
-                        let shouldShowUpdateElements = updateAvailable && !mockPreviewActive
-
                         Group {
-                            update(shouldShowUpdateElements)
-                            massOperations(hoveringAppIcon && !updateAvailable && showMassActionButtons)
+                            massOperations(hoveringAppIcon && showMassActionButtons)
                         }
                         .padding(.leading, 4)
                     }
@@ -515,11 +476,8 @@ struct WindowPreviewHoverContainer: View {
                         }
                         .contentShape(Rectangle())
 
-                        let shouldShowUpdateElements = updateAvailable && !mockPreviewActive
-
                         Group {
-                            update(shouldShowUpdateElements)
-                            massOperations(hoveringAppIcon && !updateAvailable && showMassActionButtons)
+                            massOperations(hoveringAppIcon && showMassActionButtons)
                         }
                         .padding(.leading, 4)
                     }
@@ -533,33 +491,6 @@ struct WindowPreviewHoverContainer: View {
                     .offset(y: -30)
                 }
             }
-        }
-    }
-
-    @ViewBuilder
-    func update(_ shouldDisplay: Bool) -> some View {
-        if shouldDisplay {
-            Button {
-                if let appDelegate = NSApp.delegate as? AppDelegate {
-                    appDelegate.updater.checkForUpdates()
-                }
-            } label: {
-                Label("Update available", systemImage: "arrow.down.circle.fill")
-                    .font(.caption2.weight(.medium))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(
-                        CustomizableFluidGradientView()
-                            .opacity(effectiveAppNameStyle == .shadowed ? 1 : 0.25)
-                    )
-                    .clipShape(Capsule())
-                    .shadow(radius: 2)
-                    .overlay(
-                        Capsule()
-                            .stroke(.secondary.opacity(0.4), lineWidth: 1)
-                    )
-            }
-            .buttonStyle(.plain)
         }
     }
 
@@ -679,36 +610,6 @@ struct WindowPreviewHoverContainer: View {
             }
         }
         .lineLimit(1)
-    }
-
-    @ViewBuilder
-    private func embeddedContentView() -> some View {
-        switch embeddedContentType {
-        case let .media(bundleIdentifier):
-            MediaControlsView(
-                appName: appName,
-                bundleIdentifier: bundleIdentifier,
-                dockPosition: dockPosition,
-                bestGuessMonitor: bestGuessMonitor,
-                dockItemElement: dockItemElement,
-                isEmbeddedMode: true,
-                idealWidth: minimumEmbeddedWidth
-            )
-            .pinnable(appName: appName, bundleIdentifier: bundleIdentifier, type: .media)
-        case let .calendar(bundleIdentifier):
-            CalendarView(
-                appName: appName,
-                bundleIdentifier: bundleIdentifier,
-                dockPosition: dockPosition,
-                bestGuessMonitor: bestGuessMonitor,
-                dockItemElement: dockItemElement,
-                isEmbeddedMode: true,
-                idealWidth: minimumEmbeddedWidth
-            )
-            .pinnable(appName: appName, bundleIdentifier: bundleIdentifier, type: .calendar)
-        case .none:
-            EmptyView()
-        }
     }
 
     @ViewBuilder
@@ -1023,10 +924,6 @@ struct WindowPreviewHoverContainer: View {
             allItems.append(.window(index))
         }
 
-        if embeddedContentType != .none {
-            allItems.append(.embedded)
-        }
-
         return allItems
     }
 
@@ -1038,12 +935,9 @@ struct WindowPreviewHoverContainer: View {
         }
 
         var itemsToProcess: [FlowItem] = []
-        itemsToProcess.reserveCapacity(filteredIndices.count + (embeddedContentType != .none ? 1 : 0))
+        itemsToProcess.reserveCapacity(filteredIndices.count)
         for index in filteredIndices {
             itemsToProcess.append(.window(index))
-        }
-        if embeddedContentType != .none {
-            itemsToProcess.append(.embedded)
         }
 
         var (maxColumns, maxRows) = WindowPreviewHoverContainer.calculateEffectiveMaxColumnsAndRows(
@@ -1090,16 +984,6 @@ struct WindowPreviewHoverContainer: View {
         appearance: PreviewAppearanceSettings
     ) -> some View {
         switch item {
-        case .embedded:
-            let dims = currentDimensionsMapForPreviews[filteredIndices.first ?? 0]
-            embeddedContentView()
-                .frame(
-                    minWidth: shouldUseCompactMode ? nil : (isHorizontal ? nil : dims?.size.width),
-                    maxWidth: shouldUseCompactMode ? appearance.previewWidth + 2 * CardRadius.innerPadding : nil,
-                    minHeight: isHorizontal ? (shouldUseCompactMode ? nil : dims?.size.height) : nil
-                )
-                .fixedSize(horizontal: false, vertical: shouldUseCompactMode)
-                .id("\(appName)-embedded")
         case let .window(index):
             SelectionReader(selection: previewStateCoordinator.selection) { currIndex in
                 windowFlowItem(
@@ -1273,8 +1157,7 @@ struct WindowPreviewHoverContainer: View {
         let query = previewStateCoordinator.searchQuery
         return previewStateCoordinator.windowSwitcherActive &&
             !query.isEmpty &&
-            filteredWindowIndices().isEmpty &&
-            embeddedContentType == .none
+            filteredWindowIndices().isEmpty
     }
 
     private func noResultsView() -> some View {

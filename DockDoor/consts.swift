@@ -10,21 +10,8 @@ let optimisticScreenSizeHeight = NSScreen.main!.frame.height
 let roughHeightCap = optimisticScreenSizeHeight / 3
 let roughWidthCap = optimisticScreenSizeWidth / 3
 
-let spotifyAppIdentifier = "com.spotify.client"
-let appleMusicAppIdentifier = "com.apple.Music"
-let calendarAppIdentifier = "com.apple.iCal"
 let dockAppIdentifier = "com.apple.dock"
 let finderAppIdentifier = "com.apple.finder"
-
-@MainActor func isMediaApp(_ bundleIdentifier: String?) -> Bool {
-    guard let bundleId = bundleIdentifier else { return false }
-    switch Defaults[.mediaDetectionMode] {
-    case .universal:
-        return MediaRemoteService.shared.matchesMediaSource(bundleIdentifier: bundleId)
-    case .appleScriptOnly:
-        return bundleId == spotifyAppIdentifier || bundleId == appleMusicAppIdentifier
-    }
-}
 
 extension Defaults.Keys {
     static let previewWidth = Key<CGFloat>("previewWidth", default: 300)
@@ -42,7 +29,7 @@ extension Defaults.Keys {
     static let shouldHideOnDockItemClick = Key<Bool>("shouldHideOnDockItemClick", default: false)
     static let dockClickAction = Key<DockClickAction>("dockClickAction", default: .hide)
     static let restoreAllMinimizedWindowsOnDockClick = Key<Bool>("restoreAllMinimizedWindowsOnDockClick", default: true)
-    static let enableCmdRightClickQuit = Key<Bool>("enableCmdRightClickQuit", default: true)
+    static let enableCmdRightClickQuit = Key<Bool>("enableCmdRightClickQuit", default: false)
     static let quitAppOnWindowClose = Key<Bool>("quitAppOnWindowClose", default: false)
     static let quitAppOnWindowCloseExcludedApps = Key<[String]>("quitAppOnWindowCloseExcludedApps", default: [])
     static let quitAppOnWindowCloseScope = Key<QuitOnWindowCloseScope>("quitAppOnWindowCloseScope", default: .allExceptSelected)
@@ -61,9 +48,6 @@ extension Defaults.Keys {
     static let lockedDockScreenIdentifier = Key<String>("lockedDockScreenIdentifier", default: "")
     static let dockLockOverrideModifier = Key<Int>("dockLockOverrideModifier", default: DockLockModifier.option.rawValue)
     static let dockIconScrollBehavior = Key<DockIconScrollBehavior>("dockIconScrollBehavior", default: .activateHide)
-    static let dockIconMediaScrollBehavior = Key<DockIconMediaScrollBehavior>("dockIconMediaScrollBehavior", default: .adjustVolume)
-    static let mediaWidgetScrollBehavior = Key<MediaWidgetScrollBehavior>("mediaWidgetScrollBehavior", default: .seekPlayback)
-    static let mediaWidgetScrollDirection = Key<MediaWidgetScrollDirection>("mediaWidgetScrollDirection", default: .vertical)
 
     static let screenCaptureCacheLifespan = Key<CGFloat>("screenCaptureCacheLifespan", default: 30)
     static let windowProcessingDebounceInterval = Key<CGFloat>("windowProcessingDebounceInterval", default: 0.3)
@@ -91,10 +75,6 @@ extension Defaults.Keys {
     static let keepPreviewOnHoverActivation = Key<Bool>("keepPreviewOnHoverActivation", default: false)
     static let aeroShakeAction = Key<AeroShakeAction>("aeroShakeAction", default: .none)
 
-    static let showSpecialAppControls = Key<Bool>("showSpecialAppControls", default: true)
-    static let enableMediaWidget = Key<Bool>("enableMediaWidget", default: true)
-    static let mediaDetectionMode = Key<MediaDetectionMode>("mediaDetectionMode", default: .universal)
-    static let enableCalendarWidget = Key<Bool>("enableCalendarWidget", default: true)
     static let enableFolderWidget = Key<Bool>("enableFolderWidget", default: false)
     static let folderWidgetDefaultSortOrder = Key<FolderWidgetSortOrder>("folderWidgetDefaultSortOrder", default: .dateModified)
     static let folderWidgetDefaultSortReversed = Key<Bool>("folderWidgetDefaultSortReversed", default: true)
@@ -103,20 +83,17 @@ extension Defaults.Keys {
     static let folderWidgetSortReversed = Key<[String: Bool]>("folderWidgetSortReversed", default: [:])
     static let folderWidgetShowHiddenFiles = Key<Bool>("folderWidgetShowHiddenFiles", default: false)
     static let folderWidgetAuthorizedBookmarks = Key<[String: String]>("folderWidgetAuthorizedBookmarks", default: [:])
-    static let useEmbeddedMediaControls = Key<Bool>("useEmbeddedMediaControls", default: true)
     static let useEmbeddedDockPreviewElements = Key<Bool>("useEmbeddedDockPreviewElements", default: false)
     static let disableDockStyleTrafficLights = Key<Bool>("disableDockStyleTrafficLights", default: false)
     static let disableDockStyleTitles = Key<Bool>("disableDockStyleTitles", default: false)
-    static let showBigControlsWhenNoValidWindows = Key<Bool>("showBigControlsWhenNoValidWindows", default: true)
     static let showMassActionButtons = Key<Bool>("showMassActionButtons", default: true)
-    static let enablePinning = Key<Bool>("enablePinning", default: true)
 
     static let persistedWindowOrder = Key<[WindowOrderPersistence.PersistedWindowEntry]>("persistedWindowOrder", default: [])
     static let showAnimations = Key<Bool>("showAnimations", default: true)
     static let gradientColorPalette = Key<GradientColorPaletteSettings>("gradientColorPalette", default: .init())
     static let enableWindowSwitcher = Key<Bool>("enableWindowSwitcher", default: true)
     static let instantWindowSwitcher = Key<Bool>("instantWindowSwitcher", default: false)
-    static let enableDockPreviews = Key<Bool>("enableDockPreviews", default: true)
+    static let enableDockPreviews = Key<Bool>("enableDockPreviews", default: false)
     static let dockPreviewActivationMode = Key<DockPreviewActivationMode>("dockPreviewActivationMode", default: .hover)
     static let dockPreviewActivationModifier = Key<DockPreviewActivationModifier>("dockPreviewActivationModifier", default: .option)
     static let showWindowsFromCurrentSpaceOnly = Key<Bool>("showWindowsFromCurrentSpaceOnly", default: false)
@@ -174,7 +151,7 @@ extension Defaults.Keys {
     static let Int64maskCommand = Key<Int>("Int64maskCommand", default: 1_048_840)
     static let Int64maskControl = Key<Int>("Int64maskControl", default: 262_401)
     static let Int64maskAlternate = Key<Int>("Int64maskAlternate", default: 524_576)
-    static let UserKeybind = Key<UserKeyBind>("UserKeybind", default: UserKeyBind(keyCode: 48, modifierFlags: Defaults[.Int64maskAlternate]))
+    static let UserKeybind = Key<UserKeyBind>("UserKeybind", default: UserKeyBind(keyCode: 48, modifierFlags: Defaults[.Int64maskCommand]))
 
     static let showAppName = Key<Bool>("showAppName", default: true)
     static let appNameStyle = Key<AppNameStyle>("appNameStyle", default: .default)
@@ -285,7 +262,6 @@ extension Defaults.Keys {
     static let widgetAppFilters = Key<[String]>("widgetAppFilters", default: [])
     static let groupedAppsInSwitcher = Key<[String]>("groupedAppsInSwitcher", default: [])
     static let customAppDirectories = Key<[String]>("customAppDirectories", default: [])
-    static let filteredCalendarIdentifiers = Key<[String]>("filteredCalendarIdentifiers", default: [])
     static let hasSeenCmdTabFocusHint = Key<Bool>("hasSeenCmdTabFocusHint", default: false)
     static let disableImagePreview = Key<Bool>("disableImagePreview", default: false)
     static let lastKnownScreenRecordingPermission = Key<Bool>("lastKnownScreenRecordingPermission", default: false)
@@ -870,29 +846,6 @@ enum DockPreviewActivationModifier: String, CaseIterable, Defaults.Serializable 
     }
 }
 
-enum MediaDetectionMode: String, CaseIterable, Defaults.Serializable {
-    case universal
-    case appleScriptOnly
-
-    var localizedName: String {
-        switch self {
-        case .universal:
-            String(localized: "Universal (any app)", comment: "Media detection mode option")
-        case .appleScriptOnly:
-            String(localized: "Spotify & Apple Music only", comment: "Media detection mode option")
-        }
-    }
-
-    var localizedDescription: String {
-        switch self {
-        case .universal:
-            String(localized: "Shows controls for whichever app is currently playing — browsers, third-party players, etc. Only one source is active at a time.", comment: "Media detection mode description")
-        case .appleScriptOnly:
-            String(localized: "Only shows controls for Spotify and Apple Music. Each app gets its own controls that work independently, even when other apps are playing audio.", comment: "Media detection mode description")
-        }
-    }
-}
-
 enum TrackpadSwipeDirection: String, CaseIterable, Defaults.Serializable {
     case horizontal
     case vertical
@@ -921,21 +874,6 @@ enum DockIconScrollBehavior: String, CaseIterable, Defaults.Serializable {
     }
 }
 
-// Dock icon scroll behavior for Music/Spotify
-enum DockIconMediaScrollBehavior: String, CaseIterable, Defaults.Serializable {
-    case adjustVolume
-    case activateHide
-
-    var localizedName: String {
-        switch self {
-        case .adjustVolume:
-            String(localized: "Adjust volume", comment: "Dock icon media scroll option")
-        case .activateHide:
-            String(localized: "Activate/Hide (same as other apps)", comment: "Dock icon media scroll option")
-        }
-    }
-}
-
 enum TitleBarCenteredWindowSizingMode: String, CaseIterable, Defaults.Serializable {
     case uniform
     case separate
@@ -950,21 +888,6 @@ enum TitleBarCenteredWindowSizingMode: String, CaseIterable, Defaults.Serializab
     }
 }
 
-// Media widget scroll behavior
-enum MediaWidgetScrollBehavior: String, CaseIterable, Defaults.Serializable {
-    case adjustVolume
-    case seekPlayback
-
-    var localizedName: String {
-        switch self {
-        case .adjustVolume:
-            String(localized: "Adjust volume", comment: "Media widget scroll option")
-        case .seekPlayback:
-            String(localized: "Seek playback (scrub through track)", comment: "Media widget scroll option")
-        }
-    }
-}
-
 enum WindowSwitcherScrollDirection: String, CaseIterable, Defaults.Serializable {
     case horizontal
     case vertical
@@ -975,21 +898,6 @@ enum WindowSwitcherScrollDirection: String, CaseIterable, Defaults.Serializable 
             String(localized: "Horizontal", comment: "Scroll direction option")
         case .vertical:
             String(localized: "Vertical", comment: "Scroll direction option")
-        }
-    }
-}
-
-// Media widget scroll direction
-enum MediaWidgetScrollDirection: String, CaseIterable, Defaults.Serializable {
-    case vertical
-    case horizontal
-
-    var localizedName: String {
-        switch self {
-        case .vertical:
-            String(localized: "Vertical", comment: "Media widget scroll direction option")
-        case .horizontal:
-            String(localized: "Horizontal", comment: "Media widget scroll direction option")
         }
     }
 }

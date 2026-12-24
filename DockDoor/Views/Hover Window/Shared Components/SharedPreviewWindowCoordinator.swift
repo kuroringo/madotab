@@ -1,15 +1,8 @@
 import Defaults
-import Sparkle
 import SwiftUI
 
 enum ArrowDirection {
     case left, right, up, down
-}
-
-enum EmbeddedContentType: Equatable {
-    case media(bundleIdentifier: String)
-    case calendar(bundleIdentifier: String)
-    case none
 }
 
 private final class DockRevealTapContext {
@@ -64,7 +57,6 @@ final class SharedPreviewWindowCoordinator: NSPanel {
 
     private(set) var hasScreenRecordingPermission: Bool = PermissionsChecker.hasScreenRecordingPermission()
 
-    var pinnedWindows: [String: (window: NSWindow, info: PinnedWindowInfo)] = [:]
 
     struct TapSnapshot {
         var isVisible = false
@@ -73,6 +65,9 @@ final class SharedPreviewWindowCoordinator: NSPanel {
         var searchFrame: CGRect?
         var isSearchFocused = false
     }
+
+    /// Called when the panel appears or disappears, so event taps can start or stop receiving keys.
+    var onTapVisibilityChange: (() -> Void)?
 
     private let tapSnapshotLock = NSLock()
     private var currentTapSnapshot = TapSnapshot()
@@ -93,8 +88,12 @@ final class SharedPreviewWindowCoordinator: NSPanel {
             isSearchFocused: isSearchWindowFocused
         )
         tapSnapshotLock.lock()
+        let visibilityChanged = currentTapSnapshot.isVisible != snapshot.isVisible
         currentTapSnapshot = snapshot
         tapSnapshotLock.unlock()
+        if visibilityChanged {
+            onTapVisibilityChange?()
+        }
     }
 
     init() {
@@ -196,23 +195,6 @@ final class SharedPreviewWindowCoordinator: NSPanel {
         return [snapshot.frame, snapshot.fullPreviewFrame, snapshot.searchFrame]
             .compactMap { $0 }
             .contains { $0.insetBy(dx: -hitSlop, dy: -hitSlop).contains(appKitPoint) }
-    }
-
-    private func isCalendarApp(bundleIdentifier: String?) -> Bool {
-        guard let bundleId = bundleIdentifier else { return false }
-        return bundleId == calendarAppIdentifier
-    }
-
-    @MainActor private func getEmbeddedContentType(for bundleIdentifier: String?) -> EmbeddedContentType {
-        guard let bundleId = bundleIdentifier else { return .none }
-
-        if isMediaApp(bundleId) {
-            return .media(bundleIdentifier: bundleId)
-        } else if isCalendarApp(bundleIdentifier: bundleId) {
-            return .calendar(bundleIdentifier: bundleId)
-        }
-
-        return .none
     }
 
     func cancelPendingShow() {
@@ -430,7 +412,6 @@ final class SharedPreviewWindowCoordinator: NSPanel {
                                                   dockIconRect: CGRect? = nil,
                                                   animated: Bool, centerOnScreen: Bool = false,
                                                   centeredHoverWindowState: PreviewStateCoordinator.WindowState? = nil,
-                                                  embeddedContentType: EmbeddedContentType = .none,
                                                   dockPositionOverride: DockPosition? = nil,
                                                   dockItemFrameOverride: CGRect? = nil,
                                                   renderStartTime: CFAbsoluteTime? = nil)
@@ -441,8 +422,6 @@ final class SharedPreviewWindowCoordinator: NSPanel {
         windowSwitcherCoordinator.setShowing(centeredHoverWindowState, toState: centerOnScreen)
 
         // Defer showing the search window until after the hover window frame is applied
-
-        let updateAvailable = (NSApp.delegate as? AppDelegate)?.updaterState.anUpdateIsAvailable ?? false
 
         elapsed = renderStartTime.map { (CFAbsoluteTimeGetCurrent() - $0) * 1000 } ?? 0
 
@@ -455,8 +434,6 @@ final class SharedPreviewWindowCoordinator: NSPanel {
                                                     dockItemFrameOverride: dockItemFrameOverride,
                                                     windowSwitcherCoordinator: windowSwitcherCoordinator,
                                                     mockPreviewActive: false,
-                                                    updateAvailable: updateAvailable,
-                                                    embeddedContentType: embeddedContentType,
                                                     hasScreenRecordingPermission: hasScreenRecordingPermission)
         let newHostingView = NSHostingView(rootView: hoverView)
 
@@ -801,64 +778,6 @@ final class SharedPreviewWindowCoordinator: NSPanel {
         }
 
         let screen = mouseScreen ?? NSScreen.main!
-        var finalEmbeddedContentType: EmbeddedContentType = .none
-        var useBigStandaloneViewInstead = false
-        var viewForBigStandalone: AnyView?
-        let widgetsAreFiltered = WindowUtil.matchesAppFilters(
-            bundleIdentifier: bundleIdentifier,
-            appName: appName,
-            filters: Defaults[.widgetAppFilters]
-        )
-
-        if let bundleId = bundleIdentifier, !widgetsAreFiltered {
-            let actualAppContentType = getEmbeddedContentType(for: bundleId)
-
-            switch actualAppContentType {
-            case let .media(mediaBundleId):
-                if Defaults[.showSpecialAppControls], Defaults[.enableMediaWidget] {
-                    let hasValidWindows = windows.contains { !$0.isMinimized && !$0.isHidden }
-                    let shouldUseBigControlsForNoValidWindows = Defaults[.showBigControlsWhenNoValidWindows] &&
-                        (windows.isEmpty || !hasValidWindows)
-
-                    if Defaults[.useEmbeddedMediaControls], !shouldUseBigControlsForNoValidWindows {
-                        finalEmbeddedContentType = .media(bundleIdentifier: mediaBundleId)
-                    } else {
-                        useBigStandaloneViewInstead = true
-                        viewForBigStandalone = AnyView(MediaControlsView(
-                            appName: appName,
-                            bundleIdentifier: mediaBundleId,
-                            dockPosition: dockPositionOverride ?? DockUtils.getDockPosition(),
-                            bestGuessMonitor: screen,
-                            dockItemElement: dockItemElement,
-                            isEmbeddedMode: false
-                        ))
-                    }
-                }
-            case let .calendar(calendarBundleId):
-                if Defaults[.showSpecialAppControls], Defaults[.enableCalendarWidget] {
-                    let hasValidWindows = windows.contains { !$0.isMinimized && !$0.isHidden }
-                    let shouldUseBigControlsForNoValidWindows = Defaults[.showBigControlsWhenNoValidWindows] &&
-                        (windows.isEmpty || !hasValidWindows)
-
-                    if Defaults[.useEmbeddedMediaControls], !shouldUseBigControlsForNoValidWindows {
-                        finalEmbeddedContentType = .calendar(bundleIdentifier: calendarBundleId)
-                    } else {
-                        useBigStandaloneViewInstead = true
-                        viewForBigStandalone = AnyView(CalendarView(
-                            appName: appName,
-                            bundleIdentifier: calendarBundleId,
-                            dockPosition: dockPositionOverride ?? DockUtils.getDockPosition(),
-                            bestGuessMonitor: screen,
-                            dockItemElement: dockItemElement,
-                            isEmbeddedMode: false
-                        ))
-                    }
-                }
-            case .none:
-                break
-            }
-        }
-
         if let dockItemElement {
             let newPID = windows.first?.app.processIdentifier ?? (try? dockItemElement.pid())
             if newPID != currentlyDisplayedPID {
@@ -875,25 +794,20 @@ final class SharedPreviewWindowCoordinator: NSPanel {
             }
         }
 
-        if useBigStandaloneViewInstead, let viewToShow = viewForBigStandalone {
-            performShowView(viewToShow, mouseLocation: mouseLocation, mouseScreen: screen, dockItemElement: dockItemElement, dockIconRect: dockIconRect, dockPositionOverride: dockPositionOverride, dockItemFrameOverride: dockItemFrameOverride)
-        } else {
-            performShowWindow(
-                appName: appName,
-                windows: windows,
-                mouseLocation: mouseLocation,
-                mouseScreen: screen,
-                dockItemElement: dockItemElement,
-                dockIconRect: dockIconRect,
-                centeredHoverWindowState: centeredHoverWindowState,
-                onWindowTap: onWindowTap,
-                embeddedContentType: finalEmbeddedContentType,
-                dockPositionOverride: dockPositionOverride,
-                initialIndex: initialIndex,
-                dockItemFrameOverride: dockItemFrameOverride,
-                renderStartTime: renderStartTime
-            )
-        }
+        performShowWindow(
+            appName: appName,
+            windows: windows,
+            mouseLocation: mouseLocation,
+            mouseScreen: screen,
+            dockItemElement: dockItemElement,
+            dockIconRect: dockIconRect,
+            centeredHoverWindowState: centeredHoverWindowState,
+            onWindowTap: onWindowTap,
+            dockPositionOverride: dockPositionOverride,
+            initialIndex: initialIndex,
+            dockItemFrameOverride: dockItemFrameOverride,
+            renderStartTime: renderStartTime
+        )
 
         if centeredHoverWindowState == nil, dockPositionOverride == nil {
             keepDockRevealed()
@@ -906,7 +820,6 @@ final class SharedPreviewWindowCoordinator: NSPanel {
                                    dockIconRect: CGRect?,
                                    centeredHoverWindowState: PreviewStateCoordinator.WindowState? = nil,
                                    onWindowTap: (() -> Void)?,
-                                   embeddedContentType: EmbeddedContentType = .none,
                                    dockPositionOverride: DockPosition? = nil, initialIndex: Int? = nil,
                                    dockItemFrameOverride: CGRect? = nil,
                                    renderStartTime: CFAbsoluteTime? = nil)
@@ -926,7 +839,6 @@ final class SharedPreviewWindowCoordinator: NSPanel {
             self.appName = appName
             let activeDockPosition = dockPositionOverride ?? DockUtils.getDockPosition()
 
-            windowSwitcherCoordinator.hasEmbeddedContent = embeddedContentType != .none
             windowSwitcherCoordinator.setWindows(windows, dockPosition: activeDockPosition, bestGuessMonitor: screen)
 
             if let initialIndex {
@@ -939,7 +851,7 @@ final class SharedPreviewWindowCoordinator: NSPanel {
 
             updateContentViewSizeAndPosition(mouseLocation: mouseLocation, mouseScreen: screen, dockItemElement: dockItemElement, dockIconRect: dockIconRect, animated: !shouldCenterOnScreen,
                                              centerOnScreen: shouldCenterOnScreen, centeredHoverWindowState: centeredHoverWindowState,
-                                             embeddedContentType: embeddedContentType, dockPositionOverride: dockPositionOverride,
+                                             dockPositionOverride: dockPositionOverride,
                                              dockItemFrameOverride: dockItemFrameOverride, renderStartTime: renderStartTime)
         }
     }

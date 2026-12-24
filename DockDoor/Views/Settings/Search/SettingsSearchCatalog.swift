@@ -3,7 +3,7 @@ import Foundation
 enum SettingsSearchCatalog {
     static let items: [SettingsSearchItem] = generalItems + dockPreviewItems + windowSwitcherItems
         + gestureItems + cmdTabItems + dockLockingItems + appearanceItems + glassItems + keybindItems + filtersItems
-        + widgetItems + pinningItems + advancedItems + supportItems
+        + widgetItems + advancedItems + supportItems
 
     // MARK: - General
 
@@ -705,15 +705,6 @@ enum SettingsSearchCatalog {
             tab: "Gestures",
             section: String(localized: "Dock Icon Scroll Gesture"),
             icon: "dock.rectangle"
-        ),
-        SettingsSearchItem(
-            id: "gestures.musicScroll",
-            title: String(localized: "Music & Spotify dock icon scroll"),
-            description: String(localized: "Only applies when scrolling directly on Apple Music or Spotify dock icons."),
-            keywords: ["music", "spotify", "scroll", "volume", "track"],
-            tab: "Gestures",
-            section: String(localized: "Dock Icon Scroll Gesture"),
-            icon: "music.note"
         ),
         SettingsSearchItem(
             id: "gestures.centeredSizingMode",
@@ -1631,75 +1622,6 @@ enum SettingsSearchCatalog {
 
     private static let widgetItems: [SettingsSearchItem] = [
         SettingsSearchItem(
-            id: "widgets.enable",
-            title: String(localized: "Enable widget controls on Dock hover"),
-            keywords: ["widget", "controls", "dock", "hover"],
-            tab: "Widgets",
-            section: String(localized: "Widget Controls"),
-            icon: "square.grid.2x2"
-        ),
-        SettingsSearchItem(
-            id: "widgets.media",
-            title: String(localized: "Media controls"),
-            description: String(localized: "Show now playing controls when hovering the active media source's Dock icon. Works with any app."),
-            keywords: ["media", "music", "now playing", "controls"],
-            tab: "Widgets",
-            section: String(localized: "Widget Controls"),
-            icon: "play.circle"
-        ),
-        SettingsSearchItem(
-            id: "widgets.calendar",
-            title: String(localized: "Calendar widget"),
-            description: String(localized: "Show today's events when hovering the Calendar Dock icon."),
-            keywords: ["calendar", "events", "today", "schedule"],
-            tab: "Widgets",
-            section: String(localized: "Widget Controls"),
-            icon: "calendar"
-        ),
-        SettingsSearchItem(
-            id: "widgets.embedded",
-            title: String(localized: "Show widget controls alongside window previews"),
-            description: String(localized: "Keeps window previews visible when widget controls are shown."),
-            keywords: ["embed", "inline", "alongside", "previews"],
-            tab: "Widgets",
-            section: String(localized: "Display"),
-            icon: "rectangle.on.rectangle"
-        ),
-        SettingsSearchItem(
-            id: "widgets.fullSize",
-            title: String(localized: "Use full-size controls when all windows are minimized or hidden"),
-            keywords: ["full", "size", "big", "large", "minimized", "hidden"],
-            tab: "Widgets",
-            section: String(localized: "Display"),
-            icon: "rectangle.expand.vertical"
-        ),
-        SettingsSearchItem(
-            id: "widgets.scrollBehavior",
-            title: String(localized: "Behavior:"),
-            description: String(localized: "Controls what happens when you scroll on the media widget preview."),
-            keywords: ["scroll", "media", "volume", "track"],
-            tab: "Widgets",
-            section: String(localized: "Media Widget Scroll"),
-            icon: "arrow.up.and.down"
-        ),
-        SettingsSearchItem(
-            id: "widgets.detectionMode",
-            title: String(localized: "Detection mode:"),
-            keywords: ["detection", "mode", "media", "source"],
-            tab: "Widgets",
-            section: String(localized: "Widget Controls"),
-            icon: "antenna.radiowaves.left.and.right"
-        ),
-        SettingsSearchItem(
-            id: "widgets.scrollDirection",
-            title: String(localized: "Direction:"),
-            description: String(localized: "Horizontal scrolling may interfere with dock preview gestures."),
-            keywords: ["scroll", "direction", "horizontal", "vertical", "media"],
-            tab: "Widgets",
-            section: String(localized: "Media Widget Scroll"),
-            icon: "arrow.left.and.right"
-        ),
-        SettingsSearchItem(
             id: "widgets.folder",
             title: String(localized: "Show folder contents on hover"),
             description: String(localized: "Preview a folder's contents when hovering it in the Dock."),
@@ -1741,21 +1663,6 @@ enum SettingsSearchCatalog {
             icon: "eye"
         ),
     ]
-
-    private static let pinningItems: [SettingsSearchItem] = {
-        guard #available(macOS 15.0, *) else { return [] }
-        return [
-            SettingsSearchItem(
-                id: "widgets.pinning",
-                title: String(localized: "Allow pinning controls to screen"),
-                description: String(localized: "Right-click a media or calendar widget to pin it."),
-                keywords: ["pin", "stick", "float", "always"],
-                tab: "Widgets",
-                section: String(localized: "Display"),
-                icon: "pin"
-            ),
-        ]
-    }()
 
     // MARK: - Advanced
 
@@ -1935,38 +1842,12 @@ enum SettingsSearchCatalog {
             icon: "record.circle"
         ),
         SettingsSearchItem(
-            id: "support.updateChannel",
-            title: String(localized: "Update Channel"),
-            description: String(localized: "Choose between stable releases and beta versions"),
-            keywords: ["update", "channel", "beta", "stable", "release"],
-            tab: "Support",
-            section: String(localized: "Updates"),
-            icon: "arrow.triangle.branch"
-        ),
-        SettingsSearchItem(
-            id: "support.checkForUpdates",
-            title: String(localized: "Check for Updates"),
-            keywords: ["update", "check", "new version"],
-            tab: "Support",
-            section: String(localized: "Updates"),
-            icon: "arrow.triangle.2.circlepath"
-        ),
-        SettingsSearchItem(
-            id: "support.automaticUpdates",
-            title: String(localized: "Automatic Updates"),
-            description: String(localized: "Automatically check for updates in the background"),
-            keywords: ["update", "automatic", "background", "check"],
-            tab: "Support",
-            section: String(localized: "Updates"),
-            icon: "clock.arrow.2.circlepath"
-        ),
-        SettingsSearchItem(
             id: "support.debugLogging",
             title: String(localized: "Debug Logging"),
             description: String(localized: "Capture performance metrics for troubleshooting"),
             keywords: ["debug", "log", "logging", "performance", "troubleshoot"],
             tab: "Support",
-            section: String(localized: "Updates"),
+            section: String(localized: "Current Version"),
             icon: "ant.fill"
         ),
     ]

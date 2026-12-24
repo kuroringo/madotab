@@ -1,5 +1,5 @@
 {
-  "originHash" : "25f40b762215a3088477e922d70d7d4725c1d13ef524d58154df623535380736",
+  "originHash" : "f0aff888162ac5bde81de3b118a6d3b45cbe00c013a1d1556647b95b1f45712b",
   "pins" : [
     {
       "identity" : "confettiswiftui",
@@ -29,30 +29,12 @@
       }
     },
     {
-      "identity" : "mediaremote-adapter",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/ejbills/mediaremote-adapter.git",
-      "state" : {
-        "branch" : "master",
-        "revision" : "5b6afde3f501a3da567e23bf7f23d562938a1809"
-      }
-    },
-    {
       "identity" : "smoothgradient",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/raymondjavaxx/SmoothGradient",
       "state" : {
         "revision" : "77ac160533ce312f92b566754731e07b20315a41",
         "version" : "1.0.1"
-      }
-    },
-    {
-      "identity" : "sparkle",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/sparkle-project/Sparkle",
-      "state" : {
-        "revision" : "ac2def288cbff5cfc7df3ffef6abdf45b72bcb0a",
-        "version" : "2.9.6"
       }
     },
     {

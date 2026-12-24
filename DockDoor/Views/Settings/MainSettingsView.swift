@@ -178,7 +178,6 @@ struct MainSettingsView: View {
                 Defaults[.cmdTabCycleKey] = Defaults.Keys.cmdTabCycleKey.defaultValue
                 Defaults[.searchTriggerKey] = Defaults.Keys.searchTriggerKey.defaultValue
 
-                Defaults[.showSpecialAppControls] = Defaults.Keys.showSpecialAppControls.defaultValue
                 Defaults[.enableFolderWidget] = Defaults.Keys.enableFolderWidget.defaultValue
                 Defaults[.folderWidgetDefaultSortOrder] = Defaults.Keys.folderWidgetDefaultSortOrder.defaultValue
                 Defaults[.folderWidgetDefaultSortReversed] = Defaults.Keys.folderWidgetDefaultSortReversed.defaultValue
@@ -186,15 +185,11 @@ struct MainSettingsView: View {
                 Defaults[.folderWidgetSortOrders] = Defaults.Keys.folderWidgetSortOrders.defaultValue
                 Defaults[.folderWidgetSortReversed] = Defaults.Keys.folderWidgetSortReversed.defaultValue
                 Defaults[.folderWidgetShowHiddenFiles] = Defaults.Keys.folderWidgetShowHiddenFiles.defaultValue
-                Defaults[.showBigControlsWhenNoValidWindows] = Defaults.Keys.showBigControlsWhenNoValidWindows.defaultValue
                 Defaults[.showMassActionButtons] = Defaults.Keys.showMassActionButtons.defaultValue
-                Defaults[.useEmbeddedMediaControls] = Defaults.Keys.useEmbeddedMediaControls.defaultValue
-                Defaults[.enablePinning] = Defaults.Keys.enablePinning.defaultValue
 
                 Defaults[.enableDockLocking] = Defaults.Keys.enableDockLocking.defaultValue
                 Defaults[.lockedDockScreenIdentifier] = Defaults.Keys.lockedDockScreenIdentifier.defaultValue
                 Defaults[.dockLockOverrideModifier] = Defaults.Keys.dockLockOverrideModifier.defaultValue
-                Defaults[.filteredCalendarIdentifiers] = Defaults.Keys.filteredCalendarIdentifiers.defaultValue
                 Defaults[.groupAppInstancesInDock] = Defaults.Keys.groupAppInstancesInDock.defaultValue
 
                 Defaults[.disableImagePreview] = Defaults.Keys.disableImagePreview.defaultValue

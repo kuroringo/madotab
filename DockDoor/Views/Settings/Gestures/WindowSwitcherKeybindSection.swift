@@ -289,7 +289,7 @@ struct WindowSwitcherKeybindSection: View {
             .help(String(localized: "Holding \(KeyboardLabel.localizedKey(for: switcherBackwardKeyCode)) with this shortcut triggers another window switcher shortcut, so it can't open the Switcher on the last window."))
     }
 
-    private static let defaultKeybind = UserKeyBind(keyCode: 48, modifierFlags: Defaults[.Int64maskAlternate])
+    private static let defaultKeybind = UserKeyBind(keyCode: 48, modifierFlags: Defaults[.Int64maskCommand])
 
     private var isDefaultShortcut: Bool {
         keybindModel.currentKeybind?.keyCode == Self.defaultKeybind.keyCode

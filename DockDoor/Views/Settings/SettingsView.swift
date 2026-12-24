@@ -3,20 +3,13 @@ import SwiftUI
 
 class SettingsManager: NSObject, ObservableObject {
     private var settingsWindowController: NSWindowController?
-    private var updaterState: UpdaterState
-
-    init(updaterState: UpdaterState) {
-        self.updaterState = updaterState
-        super.init()
-    }
-
     func close() {
         settingsWindowController?.close()
     }
 
     func showSettings() {
         if settingsWindowController == nil {
-            let settingsView = SettingsView(updaterState: updaterState)
+            let settingsView = SettingsView()
             let hostingController = NSHostingController(rootView: settingsView)
             let window = NSWindow(
                 contentRect: NSRect(x: 0, y: 0, width: 900, height: 600),
@@ -152,11 +145,6 @@ struct SettingsView: View {
     @StateObject private var searchEngine = SettingsSearchEngine()
     @State private var scrollTarget: String?
     @FocusState private var isSearchFieldFocused: Bool
-    @ObservedObject var updaterState: UpdaterState
-
-    init(updaterState: UpdaterState) {
-        self.updaterState = updaterState
-    }
 
     private var isSearching: Bool {
         searchEngine.isSearching
@@ -281,7 +269,7 @@ struct SettingsView: View {
         case .filters: FiltersSettingsView()
         case .widgets: WidgetSettingsView()
         case .advanced: AdvancedSettingsView()
-        case .support: SupportSettingsView(updaterState: updaterState)
+        case .support: SupportSettingsView()
         }
     }
 }

@@ -134,7 +134,6 @@ class PreviewStateCoordinator: ObservableObject {
 
     @Published var dimensionState = DimensionState()
     var expectedContentSize: CGSize = .zero
-    var hasEmbeddedContent: Bool = false
 
     var onFrameRefreshNeeded: (() -> Void)?
     private var lastKnownBestGuessMonitor: NSScreen?
@@ -446,7 +445,6 @@ class PreviewStateCoordinator: ObservableObject {
                     isHorizontal: dockPosition.isHorizontalFlow,
                     maxColumns: cols,
                     maxRows: rows,
-                    hasEmbeddedContent: hasEmbeddedContent,
                     fillToLimit: false,
                     minimumItemWidth: 0
                 )
@@ -487,7 +485,6 @@ class PreviewStateCoordinator: ObservableObject {
                 isHorizontal: true,
                 maxColumns: maxColumns,
                 maxRows: maxRows,
-                hasEmbeddedContent: hasEmbeddedContent,
                 fillToLimit: fillToLimit,
                 minimumItemWidth: minimumItemWidth
             )
@@ -562,15 +559,12 @@ class PreviewStateCoordinator: ObservableObject {
         return max(0, measured.height - dims.size.height)
     }
 
-    private static let estimatedEmbeddedWidgetHeight: CGFloat = 100
-
     private static func computeExpectedContentSize(
         windowCount: Int,
         dimensionsMap: [Int: WindowPreviewHoverContainer.WindowDimensions],
         isHorizontal: Bool,
         maxColumns: Int,
         maxRows: Int,
-        hasEmbeddedContent: Bool = false,
         fillToLimit: Bool = false,
         minimumItemWidth: CGFloat = 0
     ) -> CGSize {
@@ -609,10 +603,6 @@ class PreviewStateCoordinator: ObservableObject {
                 maxRowWidth = max(maxRowWidth, rowWidth)
             }
 
-            if hasEmbeddedContent, let firstDims = dimensionsMap[0] {
-                maxRowWidth += max(firstDims.size.width, minimumItemWidth) + itemSpacing
-            }
-
             // Provide both axes: flow width from item sum, cross height from tallest preview
             return CGSize(width: maxRowWidth + padding * 2, height: maxItemHeight + padding * 2)
         } else {
@@ -626,10 +616,6 @@ class PreviewStateCoordinator: ObservableObject {
                 }
                 colHeight += CGFloat(max(0, col.count - 1)) * itemSpacing
                 maxColHeight = max(maxColHeight, colHeight)
-            }
-
-            if hasEmbeddedContent {
-                maxColHeight += estimatedEmbeddedWidgetHeight + itemSpacing
             }
 
             // Provide both axes: flow height from item sum, cross width from widest preview
