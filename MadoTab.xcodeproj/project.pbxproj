@@ -1,0 +1,976 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0596C2C32C3E060D00DCABEF /* PrivateApis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0596C2C22C3E060D00DCABEF /* PrivateApis.swift */; };
+		05C0C7182C60629C000ADAC6 /* AXUIElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05C0C7172C60629C000ADAC6 /* AXUIElement.swift */; };
+		3A1622C12C8D57AF00D318EE /* PermissionsChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A1622C02C8D57AF00D318EE /* PermissionsChecker.swift */; };
+		5B2D3F0C6E7A4B1C9D4E3F20 /* EventTapThread.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1C2E9B4D5F4A0B8C3D2E1F /* EventTapThread.swift */; };
+		800055342EFC0DDF005CAB72 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 800055332EFC0DDF005CAB72 /* AppIcon.icon */; };
+		8CEC79C870424F568497244E /* LauncherShortcutResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD29B399A3A1419CB7571988 /* LauncherShortcutResolver.swift */; };
+		70359674D0AD4D3655C1498DA5451CB8 /* StorageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 587ED3B6121663B2F5774BE88E13F6D8 /* StorageTests.swift */; };
+		70359674866115F89C8F4D7F801421D9 /* SwitcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 587ED3B63ED07BFB08E1460B8F18F252 /* SwitcherTests.swift */; };
+		BB0036D02D24AAD20072C61E /* CGPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0036CF2D24AAD10072C61E /* CGPoint.swift */; };
+		BB157B792C0E330100997315 /* WindowUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB157B782C0E330100997315 /* WindowUtil.swift */; };
+		BB157B7B2C0E343000997315 /* SystemPreferencesHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB157B7A2C0E343000997315 /* SystemPreferencesHelper.swift */; };
+		9F5FE2FDFE624463B2D2C2BD /* SwitcherLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = C15D9946B95E4D8C96AFFF20 /* SwitcherLayout.swift */; };
+		9A8B26662C064216829BF701 /* SwitcherState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99BD3CAB60AD4421AA9A36E9 /* SwitcherState.swift */; };
+		C7B66EE1A3DA4168A008B945 /* SwitcherController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF74B977E81F41059E63ABA2 /* SwitcherController.swift */; };
+		6E10EB1C3BAC4524981C212C /* SwitcherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 596BFB77313A4EE8AB4B2EE6 /* SwitcherView.swift */; };
+		89520510083D4731B6D16A6B /* KeyInterpreter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EE0DE272C7847AAB9A447F4 /* KeyInterpreter.swift */; };
+		A63A1A78A40F45EDB6DA2FFC /* KeyMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10801D74F5F4424099770234 /* KeyMonitor.swift */; };
+		7E0E854A4A9C4F14A4E08E43 /* InputPermissionMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89C05FD4A74940C99D71D57B /* InputPermissionMonitor.swift */; };
+		429BD9E2B5EA4CA9BD6F8932 /* PreviewSize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48A63333FCDC48E692A7FC47 /* PreviewSize.swift */; };
+		BB1CBD5B2C1BA8DC003969BC /* Defaults in Frameworks */ = {isa = PBXBuildFile; productRef = BB1CBD5A2C1BA8DC003969BC /* Defaults */; };
+		BB1F60E52D238A9800808E05 /* CGSize.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1F60E42D238A9700808E05 /* CGSize.swift */; };
+		BB2106742E830EC5002F87D6 /* WindowDiscoveryShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB2106732E830EC5002F87D6 /* WindowDiscoveryShared.swift */; };
+		BB2567C62C10C5F000C0C93E /* DockUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB2567C52C10C5F000C0C93E /* DockUtils.swift */; };
+		BB2CBB092C481295004502C5 /* SpaceWindowCacheManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB2CBB082C48128D004502C5 /* SpaceWindowCacheManager.swift */; };
+		BB33E68C2C24C72F00A21D69 /* LaunchAtLogin in Frameworks */ = {isa = PBXBuildFile; productRef = BB33E68B2C24C72F00A21D69 /* LaunchAtLogin */; };
+		BB3D6EB02C84E58400FFE584 /* NSScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3D6EAF2C84E58000FFE584 /* NSScreen.swift */; };
+		BB44474F2C507F950047EB92 /* LimitedTaskGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB44474E2C507F920047EB92 /* LimitedTaskGroup.swift */; };
+		BB49747E2F01AB0100308326 /* WindowOrderPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB49747D2F01AB0100308326 /* WindowOrderPersistence.swift */; };
+		BB49747F2E81D30F00308326 /* CGWindowID.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB49747E2E81D30F00308326 /* CGWindowID.swift */; };
+		BB4ED9072C3C75CA00BBDD16 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = BB4ED9062C3C75CA00BBDD16 /* Localizable.xcstrings */; };
+		BB5D35542ED4C4CC006ECE15 /* DebugLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB5D35532ED4C4CC006ECE15 /* DebugLogger.swift */; };
+		BB6CAB7F2EB3F0020080E537 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6CAB7E2EB3F0020080E537 /* SettingsView.swift */; };
+		BB7CA33D2C31F1B00012E303 /* WindowManipulationObservers.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB7CA33C2C31F1B00012E303 /* WindowManipulationObservers.swift */; };
+		BBA153F62C115DDA00119C02 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA153F52C115DDA00119C02 /* AppDelegate.swift */; };
+		BBA153FA2C11FFD500119C02 /* consts.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA153F92C11FFD500119C02 /* consts.swift */; };
+		BBA153FC2C12356100119C02 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA153FB2C12356100119C02 /* main.swift */; };
+		BBAC6B452D15FA8900A0F370 /* AXValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBAC6B442D15FA8800A0F370 /* AXValue.swift */; };
+		BBB023AD2EDCCB9100317CF4 /* WindowInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB023AC2EDCCB9100317CF4 /* WindowInfo.swift */; };
+		BBBD4AF52C8D671C0074FFCF /* NSImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBBD4AF42C8D671A0074FFCF /* NSImage.swift */; };
+		BBE033CC2DD92061006417B0 /* CGimage.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBE033CB2DD92061006417B0 /* CGimage.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AA11001122334455AA1100EE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BB157B5D2C0E31CE00997315 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BB157B642C0E31CE00997315;
+			remoteInfo = MadoTab;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		BB5C36582F6D793700BE947F /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0596C2C22C3E060D00DCABEF /* PrivateApis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivateApis.swift; sourceTree = "<group>"; };
+		05C0C7172C60629C000ADAC6 /* AXUIElement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AXUIElement.swift; sourceTree = "<group>"; };
+		3A1622C02C8D57AF00D318EE /* PermissionsChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsChecker.swift; sourceTree = "<group>"; };
+		7A1C2E9B4D5F4A0B8C3D2E1F /* EventTapThread.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventTapThread.swift; sourceTree = "<group>"; };
+		800055332EFC0DDF005CAB72 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		587ED3B6121663B2F5774BE88E13F6D8 /* StorageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageTests.swift; sourceTree = "<group>"; };
+		587ED3B63ED07BFB08E1460B8F18F252 /* SwitcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitcherTests.swift; sourceTree = "<group>"; };
+		AA11001122334455AA110100 /* MadoTabTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MadoTabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB0036CF2D24AAD10072C61E /* CGPoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CGPoint.swift; sourceTree = "<group>"; };
+		BB157B652C0E31CE00997315 /* MadoTab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MadoTab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB157B712C0E31CF00997315 /* MadoTab.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MadoTab.entitlements; sourceTree = "<group>"; };
+		BB157B782C0E330100997315 /* WindowUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowUtil.swift; sourceTree = "<group>"; };
+		BB157B7A2C0E343000997315 /* SystemPreferencesHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemPreferencesHelper.swift; sourceTree = "<group>"; };
+		C15D9946B95E4D8C96AFFF20 /* SwitcherLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitcherLayout.swift; sourceTree = "<group>"; };
+		99BD3CAB60AD4421AA9A36E9 /* SwitcherState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitcherState.swift; sourceTree = "<group>"; };
+		FF74B977E81F41059E63ABA2 /* SwitcherController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitcherController.swift; sourceTree = "<group>"; };
+		596BFB77313A4EE8AB4B2EE6 /* SwitcherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitcherView.swift; sourceTree = "<group>"; };
+		6EE0DE272C7847AAB9A447F4 /* KeyInterpreter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyInterpreter.swift; sourceTree = "<group>"; };
+		10801D74F5F4424099770234 /* KeyMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyMonitor.swift; sourceTree = "<group>"; };
+		89C05FD4A74940C99D71D57B /* InputPermissionMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputPermissionMonitor.swift; sourceTree = "<group>"; };
+		48A63333FCDC48E692A7FC47 /* PreviewSize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewSize.swift; sourceTree = "<group>"; };
+		BB1F60E42D238A9700808E05 /* CGSize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CGSize.swift; sourceTree = "<group>"; };
+		BB2106732E830EC5002F87D6 /* WindowDiscoveryShared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowDiscoveryShared.swift; sourceTree = "<group>"; };
+		BB2567C52C10C5F000C0C93E /* DockUtils.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DockUtils.swift; sourceTree = "<group>"; };
+		BB2CBB082C48128D004502C5 /* SpaceWindowCacheManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpaceWindowCacheManager.swift; sourceTree = "<group>"; };
+		BB3D6EAF2C84E58000FFE584 /* NSScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NSScreen.swift; sourceTree = "<group>"; };
+		BB44474E2C507F920047EB92 /* LimitedTaskGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LimitedTaskGroup.swift; sourceTree = "<group>"; };
+		BB49747D2F01AB0100308326 /* WindowOrderPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowOrderPersistence.swift; sourceTree = "<group>"; };
+		BB49747E2E81D30F00308326 /* CGWindowID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CGWindowID.swift; sourceTree = "<group>"; };
+		BB4ED9062C3C75CA00BBDD16 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		BB5D35532ED4C4CC006ECE15 /* DebugLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugLogger.swift; sourceTree = "<group>"; };
+		BB6CAB7E2EB3F0020080E537 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		BB7CA33C2C31F1B00012E303 /* WindowManipulationObservers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowManipulationObservers.swift; sourceTree = "<group>"; };
+		BB8247782C2889B20098A440 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		BBA153F52C115DDA00119C02 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		BBA153F92C11FFD500119C02 /* consts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = consts.swift; sourceTree = "<group>"; };
+		BBA153FB2C12356100119C02 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		BBAC6B442D15FA8800A0F370 /* AXValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AXValue.swift; sourceTree = "<group>"; };
+		BBB023AC2EDCCB9100317CF4 /* WindowInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowInfo.swift; sourceTree = "<group>"; };
+		BBBD4AF42C8D671A0074FFCF /* NSImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NSImage.swift; sourceTree = "<group>"; };
+		BBE033CB2DD92061006417B0 /* CGimage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CGimage.swift; sourceTree = "<group>"; };
+		BD29B399A3A1419CB7571988 /* LauncherShortcutResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LauncherShortcutResolver.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA11001122334455AA1100AA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BB157B622C0E31CE00997315 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB33E68C2C24C72F00A21D69 /* LaunchAtLogin in Frameworks */,
+				BB1CBD5B2C1BA8DC003969BC /* Defaults in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		148128F9F9F04C5E988ED084A0C21E7E /* Folder */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Folder;
+			sourceTree = "<group>";
+		};
+		3A105FD42C1BED5B0015EC66 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				3A1622BF2C8D579F00D318EE /* PermissionsView */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		3A105FD72C1BF11D0015EC66 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				BBE033CB2DD92061006417B0 /* CGimage.swift */,
+				BB0036D12D24AAE60072C61E /* CoreGraphics */,
+				BBAC6B442D15FA8800A0F370 /* AXValue.swift */,
+				BB3D6EAF2C84E58000FFE584 /* NSScreen.swift */,
+				BBBD4AF42C8D671A0074FFCF /* NSImage.swift */,
+				05C0C7172C60629C000ADAC6 /* AXUIElement.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		3A1622BF2C8D579F00D318EE /* PermissionsView */ = {
+			isa = PBXGroup;
+			children = (
+				3A1622C02C8D57AF00D318EE /* PermissionsChecker.swift */,
+			);
+			path = PermissionsView;
+			sourceTree = "<group>";
+		};
+		537A0B44DC3B49A0B2A8660ED001D38D /* Search */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Search;
+			sourceTree = "<group>";
+		};
+		AA11001122334455AA110077 /* MadoTabTests */ = {
+			isa = PBXGroup;
+			children = (
+				587ED3B6121663B2F5774BE88E13F6D8 /* StorageTests.swift */,
+				587ED3B63ED07BFB08E1460B8F18F252 /* SwitcherTests.swift */,
+			);
+			path = MadoTabTests;
+			sourceTree = "<group>";
+		};
+		B9D4DE2A3A39438AB1F2C1F4E515D038 /* Media */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Media;
+			sourceTree = "<group>";
+		};
+		BB0036D12D24AAE60072C61E /* CoreGraphics */ = {
+			isa = PBXGroup;
+			children = (
+				BB49747E2E81D30F00308326 /* CGWindowID.swift */,
+				BB1F60E42D238A9700808E05 /* CGSize.swift */,
+				BB0036CF2D24AAD10072C61E /* CGPoint.swift */,
+			);
+			path = CoreGraphics;
+			sourceTree = "<group>";
+		};
+		BB157B5C2C0E31CE00997315 = {
+			isa = PBXGroup;
+			children = (
+				BB157B672C0E31CE00997315 /* MadoTab */,
+				AA11001122334455AA110077 /* MadoTabTests */,
+				BB157B662C0E31CE00997315 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BB157B662C0E31CE00997315 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BB157B652C0E31CE00997315 /* MadoTab.app */,
+				AA11001122334455AA110100 /* MadoTabTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BB157B672C0E31CE00997315 /* MadoTab */ = {
+			isa = PBXGroup;
+			children = (
+				800055332EFC0DDF005CAB72 /* AppIcon.icon */,
+				BB8247782C2889B20098A440 /* Info.plist */,
+				BB4ED9062C3C75CA00BBDD16 /* Localizable.xcstrings */,
+				BBA153F92C11FFD500119C02 /* consts.swift */,
+				BBA153FB2C12356100119C02 /* main.swift */,
+				BBA153F52C115DDA00119C02 /* AppDelegate.swift */,
+				3A105FD42C1BED5B0015EC66 /* Components */,
+				3A105FD72C1BF11D0015EC66 /* Extensions */,
+				BBA153FD2C12358600119C02 /* Views */,
+				831FACE54BBF4866AE9B1E09 /* Switcher */,
+				BB157B772C0E32EF00997315 /* Utilities */,
+				BB157B712C0E31CF00997315 /* MadoTab.entitlements */,
+			);
+			path = MadoTab;
+			sourceTree = "<group>";
+		};
+		BB157B772C0E32EF00997315 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				B9D4DE2A3A39438AB1F2C1F4E515D038 /* Media */,
+				BB5D35532ED4C4CC006ECE15 /* DebugLogger.swift */,
+				7A1C2E9B4D5F4A0B8C3D2E1F /* EventTapThread.swift */,
+				BBAC6B412D15F71E00A0F370 /* Window Management */,
+				BB44474E2C507F920047EB92 /* LimitedTaskGroup.swift */,
+				0596C2C22C3E060D00DCABEF /* PrivateApis.swift */,
+				BB2567C52C10C5F000C0C93E /* DockUtils.swift */,
+				BB157B7A2C0E343000997315 /* SystemPreferencesHelper.swift */,
+				89C05FD4A74940C99D71D57B /* InputPermissionMonitor.swift */,
+				48A63333FCDC48E692A7FC47 /* PreviewSize.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		BB2461F22DFA17F900005C30 /* Special Hover Windows */ = {
+			isa = PBXGroup;
+			children = (
+				148128F9F9F04C5E988ED084A0C21E7E /* Folder */,
+			);
+			path = "Special Hover Windows";
+			sourceTree = "<group>";
+		};
+		BB4B44492C372A42006680DC /* Hover Window */ = {
+			isa = PBXGroup;
+			children = (
+				BB2461F22DFA17F900005C30 /* Special Hover Windows */,
+			);
+			path = "Hover Window";
+			sourceTree = "<group>";
+		};
+		BBA153FD2C12358600119C02 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BB4B44492C372A42006680DC /* Hover Window */,
+				BBE7CC922C2244A600AB8F4D /* Settings */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		BBAC6B412D15F71E00A0F370 /* Window Management */ = {
+			isa = PBXGroup;
+			children = (
+				BB2106732E830EC5002F87D6 /* WindowDiscoveryShared.swift */,
+				BD29B399A3A1419CB7571988 /* LauncherShortcutResolver.swift */,
+				BB49747D2F01AB0100308326 /* WindowOrderPersistence.swift */,
+				BBB023AC2EDCCB9100317CF4 /* WindowInfo.swift */,
+				BB2CBB082C48128D004502C5 /* SpaceWindowCacheManager.swift */,
+				BB7CA33C2C31F1B00012E303 /* WindowManipulationObservers.swift */,
+				BB157B782C0E330100997315 /* WindowUtil.swift */,
+			);
+			path = "Window Management";
+			sourceTree = "<group>";
+		};
+		BBE7CC922C2244A600AB8F4D /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				537A0B44DC3B49A0B2A8660ED001D38D /* Search */,
+				BB6CAB7E2EB3F0020080E537 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		831FACE54BBF4866AE9B1E09 /* Switcher */ = {
+			isa = PBXGroup;
+			children = (
+				C15D9946B95E4D8C96AFFF20 /* SwitcherLayout.swift */,
+				99BD3CAB60AD4421AA9A36E9 /* SwitcherState.swift */,
+				FF74B977E81F41059E63ABA2 /* SwitcherController.swift */,
+				596BFB77313A4EE8AB4B2EE6 /* SwitcherView.swift */,
+				6EE0DE272C7847AAB9A447F4 /* KeyInterpreter.swift */,
+				10801D74F5F4424099770234 /* KeyMonitor.swift */,
+			);
+			path = Switcher;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA11001122334455AA110088 /* MadoTabTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA11001122334455AA1100DD /* Build configuration list for PBXNativeTarget "MadoTabTests" */;
+			buildPhases = (
+				AA11001122334455AA110099 /* Sources */,
+				AA11001122334455AA1100AA /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA11001122334455AA1100FF /* PBXTargetDependency */,
+			);
+			name = MadoTabTests;
+			productName = MadoTabTests;
+			productReference = AA11001122334455AA110100 /* MadoTabTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		BB157B642C0E31CE00997315 /* MadoTab */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BB157B742C0E31CF00997315 /* Build configuration list for PBXNativeTarget "MadoTab" */;
+			buildPhases = (
+				BB157B612C0E31CE00997315 /* Sources */,
+				BB157B622C0E31CE00997315 /* Frameworks */,
+				BB157B632C0E31CE00997315 /* Resources */,
+				BB5C36582F6D793700BE947F /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MadoTab;
+			packageProductDependencies = (
+				BB1CBD5A2C1BA8DC003969BC /* Defaults */,
+				BB33E68B2C24C72F00A21D69 /* LaunchAtLogin */,
+			);
+			productName = MadoTab;
+			productReference = BB157B652C0E31CE00997315 /* MadoTab.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BB157B5D2C0E31CE00997315 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					AA11001122334455AA110088 = {
+						CreatedOnToolsVersion = 15.4;
+						TestTargetID = BB157B642C0E31CE00997315;
+					};
+					BB157B642C0E31CE00997315 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = BB157B602C0E31CE00997315 /* Build configuration list for PBXProject "MadoTab" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				he,
+				fr,
+			);
+			mainGroup = BB157B5C2C0E31CE00997315;
+			packageReferences = (
+				BB1CBD592C1BA8DC003969BC /* XCRemoteSwiftPackageReference "Defaults" */,
+				BB33E68A2C24C72F00A21D69 /* XCRemoteSwiftPackageReference "LaunchAtLogin-Modern" */,
+			);
+			productRefGroup = BB157B662C0E31CE00997315 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BB157B642C0E31CE00997315 /* MadoTab */,
+				AA11001122334455AA110088 /* MadoTabTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BB157B632C0E31CE00997315 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB4ED9072C3C75CA00BBDD16 /* Localizable.xcstrings in Resources */,
+				800055342EFC0DDF005CAB72 /* AppIcon.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA11001122334455AA110099 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				70359674D0AD4D3655C1498DA5451CB8 /* StorageTests.swift in Sources */,
+				70359674866115F89C8F4D7F801421D9 /* SwitcherTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BB157B612C0E31CE00997315 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB5D35542ED4C4CC006ECE15 /* DebugLogger.swift in Sources */,
+				5B2D3F0C6E7A4B1C9D4E3F20 /* EventTapThread.swift in Sources */,
+				BB3D6EB02C84E58400FFE584 /* NSScreen.swift in Sources */,
+				BB6CAB7F2EB3F0020080E537 /* SettingsView.swift in Sources */,
+				BB7CA33D2C31F1B00012E303 /* WindowManipulationObservers.swift in Sources */,
+				BBAC6B452D15FA8900A0F370 /* AXValue.swift in Sources */,
+				05C0C7182C60629C000ADAC6 /* AXUIElement.swift in Sources */,
+				3A1622C12C8D57AF00D318EE /* PermissionsChecker.swift in Sources */,
+				BB2CBB092C481295004502C5 /* SpaceWindowCacheManager.swift in Sources */,
+				BBB023AD2EDCCB9100317CF4 /* WindowInfo.swift in Sources */,
+				BB44474F2C507F950047EB92 /* LimitedTaskGroup.swift in Sources */,
+				BBBD4AF52C8D671C0074FFCF /* NSImage.swift in Sources */,
+				BBA153FA2C11FFD500119C02 /* consts.swift in Sources */,
+				BBE033CC2DD92061006417B0 /* CGimage.swift in Sources */,
+				BBA153F62C115DDA00119C02 /* AppDelegate.swift in Sources */,
+				BB2106742E830EC5002F87D6 /* WindowDiscoveryShared.swift in Sources */,
+				8CEC79C870424F568497244E /* LauncherShortcutResolver.swift in Sources */,
+				BBA153FC2C12356100119C02 /* main.swift in Sources */,
+				0596C2C32C3E060D00DCABEF /* PrivateApis.swift in Sources */,
+				BB1F60E52D238A9800808E05 /* CGSize.swift in Sources */,
+				BB2567C62C10C5F000C0C93E /* DockUtils.swift in Sources */,
+				BB0036D02D24AAD20072C61E /* CGPoint.swift in Sources */,
+				BB157B792C0E330100997315 /* WindowUtil.swift in Sources */,
+				BB49747E2F01AB0100308326 /* WindowOrderPersistence.swift in Sources */,
+				BB157B7B2C0E343000997315 /* SystemPreferencesHelper.swift in Sources */,
+				9F5FE2FDFE624463B2D2C2BD /* SwitcherLayout.swift in Sources */,
+				9A8B26662C064216829BF701 /* SwitcherState.swift in Sources */,
+				C7B66EE1A3DA4168A008B945 /* SwitcherController.swift in Sources */,
+				6E10EB1C3BAC4524981C212C /* SwitcherView.swift in Sources */,
+				89520510083D4731B6D16A6B /* KeyInterpreter.swift in Sources */,
+				A63A1A78A40F45EDB6DA2FFC /* KeyMonitor.swift in Sources */,
+				7E0E854A4A9C4F14A4E08E43 /* InputPermissionMonitor.swift in Sources */,
+				429BD9E2B5EA4CA9BD6F8932 /* PreviewSize.swift in Sources */,
+				BB49747F2E81D30F00308326 /* CGWindowID.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AA11001122334455AA1100FF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BB157B642C0E31CE00997315 /* MadoTab */;
+			targetProxy = AA11001122334455AA1100EE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		AA11001122334455AA1100BB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = MJQ6G6J9XF;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.kuroringo.madotabTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.10;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MadoTab.app/Contents/MacOS/MadoTab";
+			};
+			name = Debug;
+		};
+		AA11001122334455AA1100CC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = MJQ6G6J9XF;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.kuroringo.madotabTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.10;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MadoTab.app/Contents/MacOS/MadoTab";
+			};
+			name = Release;
+		};
+		BB157B722C0E31CF00997315 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		BB157B732C0E31CF00997315 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		BB157B752C0E31CF00997315 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				AUTOMATION_APPLE_EVENTS = YES;
+				CODE_SIGN_ENTITLEMENTS = MadoTab/MadoTab.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = MJQ6G6J9XF;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = YES;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MadoTab/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MadoTab;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI5GlassV8explicitAcA01_C0V_tcfC,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV11focusBorderACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV11siriSnippetACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV13controlCenterACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV14VariantOptionsV21forceActiveAppearanceAEvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV16cartouchePopoverACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV18notificationCenterACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV4dockACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV4menuACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV4siriACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV5clearACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV5loupeACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV6cameraACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV7regularACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV7sidebarACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV7widgetsACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV8appIconsACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV8avplayerACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV8keyboardACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV8monogramACvgZ,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.kuroringo.madotab.debug";
+				PRODUCT_NAME = MadoTab;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
+				RUNTIME_EXCEPTION_ALLOW_JIT = NO;
+				RUNTIME_EXCEPTION_ALLOW_UNSIGNED_EXECUTABLE_MEMORY = NO;
+				RUNTIME_EXCEPTION_DEBUGGING_TOOL = NO;
+				RUNTIME_EXCEPTION_DISABLE_EXECUTABLE_PAGE_PROTECTION = NO;
+				RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.10;
+			};
+			name = Debug;
+		};
+		BB157B762C0E31CF00997315 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				AUTOMATION_APPLE_EVENTS = YES;
+				CODE_SIGN_ENTITLEMENTS = MadoTab/MadoTab.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = MJQ6G6J9XF;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = YES;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MadoTab/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MadoTab;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI5GlassV8explicitAcA01_C0V_tcfC,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV11focusBorderACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV11siriSnippetACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV13controlCenterACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV14VariantOptionsV21forceActiveAppearanceAEvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV16cartouchePopoverACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV18notificationCenterACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV4dockACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV4menuACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV4siriACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV5clearACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV5loupeACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV6cameraACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV7regularACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV7sidebarACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV7widgetsACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV8appIconsACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV8avplayerACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV8keyboardACvgZ,
+					"-Xlinker",
+					"-U",
+					"-Xlinker",
+					_$$s7SwiftUI6_GlassV8monogramACvgZ,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.kuroringo.madotab";
+				PRODUCT_NAME = MadoTab;
+				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
+				RUNTIME_EXCEPTION_ALLOW_JIT = NO;
+				RUNTIME_EXCEPTION_ALLOW_UNSIGNED_EXECUTABLE_MEMORY = NO;
+				RUNTIME_EXCEPTION_DEBUGGING_TOOL = NO;
+				RUNTIME_EXCEPTION_DISABLE_EXECUTABLE_PAGE_PROTECTION = NO;
+				RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.10;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA11001122334455AA1100DD /* Build configuration list for PBXNativeTarget "MadoTabTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA11001122334455AA1100BB /* Debug */,
+				AA11001122334455AA1100CC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BB157B602C0E31CE00997315 /* Build configuration list for PBXProject "MadoTab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BB157B722C0E31CF00997315 /* Debug */,
+				BB157B732C0E31CF00997315 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BB157B742C0E31CF00997315 /* Build configuration list for PBXNativeTarget "MadoTab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BB157B752C0E31CF00997315 /* Debug */,
+				BB157B762C0E31CF00997315 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		BB1CBD592C1BA8DC003969BC /* XCRemoteSwiftPackageReference "Defaults" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/Defaults";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+		BB33E68A2C24C72F00A21D69 /* XCRemoteSwiftPackageReference "LaunchAtLogin-Modern" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/LaunchAtLogin-Modern";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BB1CBD5A2C1BA8DC003969BC /* Defaults */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BB1CBD592C1BA8DC003969BC /* XCRemoteSwiftPackageReference "Defaults" */;
+			productName = Defaults;
+		};
+		BB33E68B2C24C72F00A21D69 /* LaunchAtLogin */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BB33E68A2C24C72F00A21D69 /* XCRemoteSwiftPackageReference "LaunchAtLogin-Modern" */;
+			productName = LaunchAtLogin;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = BB157B5D2C0E31CE00997315 /* Project object */;
+}

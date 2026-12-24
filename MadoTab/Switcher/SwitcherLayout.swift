@@ -1,0 +1,56 @@
+import CoreGraphics
+
+enum ArrowDirection {
+    case left, right, up, down
+}
+
+/// The grid of equally sized cards. Pure arithmetic, so the panel never has to measure its views.
+struct SwitcherLayout: Equatable {
+    static let cardSpacing: CGFloat = 24
+    static let headerHeight: CGFloat = 35
+    static let headerSpacing: CGFloat = 4
+    /// From the edge of the visible background to the first card.
+    static let contentInset: CGFloat = 16
+    /// Transparent margin around the background, so its glass edge is not cut off.
+    static let panelMargin: CGFloat = 26
+
+    let count: Int
+    let columns: Int
+    let previewSize: CGSize
+
+    /// Fits as many columns as `limit` and the available width allow.
+    init(count: Int, previewSize: CGSize, limit: Int, availableWidth: CGFloat) {
+        self.count = count
+        self.previewSize = previewSize
+        let margins = 2 * (Self.contentInset + Self.panelMargin)
+        let fitting = Int((availableWidth - margins + Self.cardSpacing) / (previewSize.width + Self.cardSpacing))
+        columns = max(1, min(limit, fitting))
+    }
+
+    var rows: [Range<Int>] {
+        stride(from: 0, to: count, by: columns).map { $0 ..< min($0 + columns, count) }
+    }
+
+    var panelSize: CGSize {
+        let cardHeight = Self.headerHeight + Self.headerSpacing + previewSize.height
+        let margins = 2 * (Self.contentInset + Self.panelMargin)
+        func extent(_ count: Int, _ length: CGFloat) -> CGFloat {
+            CGFloat(count) * length + CGFloat(max(0, count - 1)) * Self.cardSpacing + margins
+        }
+        return CGSize(width: extent(min(count, columns), previewSize.width), height: extent(rows.count, cardHeight))
+    }
+
+    /// Left and right run through all windows; up and down keep the column where possible. Both wrap around.
+    func index(from index: Int, moving direction: ArrowDirection) -> Int {
+        guard count > 0 else { return index }
+        switch direction {
+        case .left: return (index - 1 + count) % count
+        case .right: return (index + 1) % count
+        case .up, .down:
+            let rows = rows
+            let row = index / columns
+            let target = rows[(row + (direction == .down ? 1 : rows.count - 1)) % rows.count]
+            return min(target.lowerBound + index % columns, target.upperBound - 1)
+        }
+    }
+}

@@ -12,7 +12,7 @@ MadoTab は、Windows の Alt+Tab のように、開いているウインドウ�
 シンプル、極力シンプルに。
 キーボード操作で必要最小限のことだけができるアプリにしました。
 
-[DockDoor](https://github.com/ejbills/DockDoor) 1.42.7 を土台にした、個人用の改造版です。
+[DockDoor](https://github.com/ejbills/DockDoor) 1.42.7 から、ウインドウを切り替える部分だけを取り出して作り直した、個人用のアプリです。
 
 ## 使い方
 
@@ -20,7 +20,7 @@ MadoTab は、Windows の Alt+Tab のように、開いているウインドウ�
 |---|---|
 | ⌘Tab | 一覧を開く。素早く1回押すと、直前のウインドウに切り替わる |
 | ⌘ を押したまま Tab（⇧Tab） | 次（前）のウインドウへ |
-| ⌘ を押したまま矢印キー、マウス | ウインドウを選ぶ |
+| ⌘ を押したまま矢印キー、マウス | ウインドウを選ぶ（クリックでも切り替わる） |
 | ⌘ を離す | 選んだウインドウに切り替える |
 | Esc | 切り替えずに閉じる |
 
@@ -32,7 +32,7 @@ MadoTab は、Windows の Alt+Tab のように、開いているウインドウ�
 
 ## 必要なもの
 
-- Apple Silicon の Mac
+- Apple Silicon の Mac、macOS 26 以降
 - 「アクセシビリティ」と「画面収録」の許可（macOS の版によって、設定画面での名前が少し違います）
 
 ⌘Tab を受け取ってウインドウを前に出すために前者を、縮小画像を作るために後者を使います。
@@ -49,41 +49,38 @@ MadoTab は、Windows の Alt+Tab のように、開いているウインドウ�
 Xcode 27 以降が必要です。
 
 ```sh
-scripts/build-private.sh   # build/MadoTab.app ができる
+scripts/build.sh   # build/MadoTab.app ができる
 ```
 
 署名には、スクリプトに書いた Developer ID を使います。
 同じ署名でビルドすれば、入れ替えても許可は引き継がれます。
 
-## DockDoor からの変更点
+## つくり
 
-削除した機能：
+| 場所 | 役割 |
+|---|---|
+| `Switcher/KeyMonitor` | キーを受け取る。⌘ を押していない間は、文字キーの受け取り口を閉じる |
+| `Switcher/KeyInterpreter` | 押されたキーの意味を決める |
+| `Switcher/SwitcherController` | 一覧を開く、選ぶ、切り替える |
+| `Switcher/SwitcherLayout` | 並べ方と、矢印キーで動く先の計算 |
+| `Switcher/SwitcherView` | 見た目 |
+| `Utilities/Window Management` | 開いているウインドウを探して覚え、前に出す |
 
-- ジェスチャー、ウィジェット、音楽、カレンダー、Dock の固定、使用中アプリの印
-- ほかのアプリからウインドウの画像を取り出せた AppleScript の窓口
-- 自動更新（Sparkle）と、DockDoor Pro の案内
-- 設定画面の大半（1枚に作り直し）
+最後の1つは DockDoor のコードを受け継いでいます。
+ほかは MadoTab のために書き直しました。
 
-Dock のプレビューと、純正の ⌘Tab に重ねる表示は、コードが切り替え処理とつながっているため一部を残し、オフに固定しています。
+一覧が出ている間は、関係のないキーを裏のアプリに渡しません。
+⌘Q で裏のアプリが終了するのを防ぐためです。
 
-変更した動き：
+## DockDoor の修正を取り込む
 
-- 一覧は待ち時間なし、動きの演出なしで開きます。
-- 画像は、撮った時点で表示サイズまで縮めて持ちます。
-- 一覧が出ている間は、関係のないキーを裏のアプリに渡しません（⌘Q で裏のアプリが終了するのを防ぐため）。
-
-## 本家の修正を取り込む
-
-必要な修正だけを取り込みます。
+構成が大きく変わったので、まるごとの取り込みはできません。
+ウインドウの見つけ方や切り替え方に関わる修正だけを、内容を読んで移します。
 
 ```sh
 git fetch upstream --tags
-git cherry-pick -x <コミット>
+git log 1.42.7..upstream/main -- "DockDoor/Utilities/Window Management"
 ```
-
-本家をまるごと取り込むと、削除した機能が戻ることがあります。
-表示名の「MadoTab」は、ビルドの最後に `scripts/rename-strings.py` が差し替えます。
-ソースの文言は「DockDoor」のままなので、取り込むときに衝突しにくくなっています。
 
 ## ライセンスと謝辞
 
