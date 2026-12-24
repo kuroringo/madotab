@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 xcodebuild -project DockDoor.xcodeproj -scheme DockDoor -configuration Release \
   -derivedDataPath build/derived -destination 'generic/platform=macOS' ARCHS=arm64 \
-  CODE_SIGNING_ALLOWED=NO build -quiet
+  MARKETING_VERSION=1.42.7 CURRENT_PROJECT_VERSION=1.42.7-private CODE_SIGNING_ALLOWED=NO build -quiet
 rm -rf build/DockDoor.app
 ditto build/derived/Build/Products/Release/DockDoor.app build/DockDoor.app
 xattr -cr build/DockDoor.app

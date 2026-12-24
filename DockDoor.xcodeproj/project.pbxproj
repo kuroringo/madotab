@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		02D5CE06E29A4A3087322871 /* DockDoorProPromo.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3D6937C6B55416A8668B25B /* DockDoorProPromo.swift */; };
 		0531F8D22C3CC04600327808 /* AppearanceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0531F8D12C3CC04600327808 /* AppearanceSettingsView.swift */; };
 		0596C2C32C3E060D00DCABEF /* PrivateApis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0596C2C22C3E060D00DCABEF /* PrivateApis.swift */; };
 		05C0C7182C60629C000ADAC6 /* AXUIElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05C0C7172C60629C000ADAC6 /* AXUIElement.swift */; };
@@ -195,7 +194,6 @@
 		E8023EA0AC0540E5AF723494 /* DockAppInstanceOrdering.swift in Sources */ = {isa = PBXBuildFile; fileRef = 030F08EC10F943C9B64311B6 /* DockAppInstanceOrdering.swift */; };
 		EDB4BF333E3F45E8BC21AC4131E1F741 /* KeybindsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 527BEFA12C4148D68FFCD7C83A2D4177 /* KeybindsSettingsView.swift */; };
 		DB8BDF88C55D471D891F3B8C /* WindowActionCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6D02B0085604D66A1A26D4A /* WindowActionCatalog.swift */; };
-		DBFD0B5445DD4F01BD0FBBAB /* DockDoorPro.swift in Sources */ = {isa = PBXBuildFile; fileRef = F875D112D98340CFAB1BC620 /* DockDoorPro.swift */; };
 		0B939F007507453EBD11BA0D /* Links.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4763D2E6D3D7410695893D93 /* Links.swift */; };
 		DBFEE8524DF44512829C9C90 /* WindowGestureResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682DF2BB49B444DBB1B5C771 /* WindowGestureResolver.swift */; };
 		E19A881D6DC44BDD88353104 /* GesturesSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE9C7D8765A140F0A595DD16 /* GesturesSettingsView.swift */; };
@@ -320,7 +318,6 @@
 		B2C3D4E5F67890123456789A /* ActiveAppIndicatorWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveAppIndicatorWindow.swift; sourceTree = "<group>"; };
 		B2C3D4E5F6A890123456789B /* EnabledButtonsPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnabledButtonsPicker.swift; sourceTree = "<group>"; };
 		41BF5F5A97DE457581E09235 /* TrafficLightButtonsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrafficLightButtonsSettingsView.swift; sourceTree = "<group>"; };
-		B3D6937C6B55416A8668B25B /* DockDoorProPromo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockDoorProPromo.swift; sourceTree = "<group>"; };
 		B6BF9BDC596A48798C66EA25EBAA85EE /* SettingsMockPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsMockPreview.swift; sourceTree = "<group>"; };
 		B6D02B0085604D66A1A26D4A /* WindowActionCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowActionCatalog.swift; sourceTree = "<group>"; };
 		BB0036CF2D24AAD10072C61E /* CGPoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CGPoint.swift; sourceTree = "<group>"; };
@@ -436,7 +433,6 @@
 		FB72D2E13B3943DD83A6CEAF544D9E39 /* SettingsWarningBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWarningBanner.swift; sourceTree = "<group>"; };
 		94CF1A5A4CD24965A0E7030ED069ECB7 /* SettingsStyleDriftTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStyleDriftTests.swift; sourceTree = "<group>"; };
 		F6AA4630D2D54CD7AB622B27 /* CmdKeyShortcutsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CmdKeyShortcutsSection.swift; sourceTree = "<group>"; };
-		F875D112D98340CFAB1BC620 /* DockDoorPro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockDoorPro.swift; sourceTree = "<group>"; };
 		4763D2E6D3D7410695893D93 /* Links.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Links.swift; sourceTree = "<group>"; };
 		FB59EE0D7419468CABBAD220 /* CmdTabAppearanceSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CmdTabAppearanceSection.swift; sourceTree = "<group>"; };
 		030F08EC10F943C9B64311B6 /* DockAppInstanceOrdering.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockAppInstanceOrdering.swift; sourceTree = "<group>"; };
@@ -756,7 +752,6 @@
 				BB1CBD5C2C1BCA4F003969BC /* Misc Utils.swift */,
 				5EA56DB51EF945F086C8C551 /* SettingsBackupManager.swift */,
 				AA11001122334455AA110011 /* DockLocker.swift */,
-				F875D112D98340CFAB1BC620 /* DockDoorPro.swift */,
 				4763D2E6D3D7410695893D93 /* Links.swift */,
 				22877BDC0B154607B25B3A8B /* WindowActionsMenuController.swift */,
 				DAA46B46CA724CB39EB9FBA8 /* Window Gestures */,
@@ -797,7 +792,6 @@
 				5C2D141BB5B744CDA74FC7A8EF2DCD99 /* ModifierKeyToggles.swift */,
 				FCF95019606449008856E149 /* SettingsLinkRow.swift */,
 				1F2844BF18EB4D089A62A368 /* SupportLinksSection.swift */,
-				B3D6937C6B55416A8668B25B /* DockDoorProPromo.swift */,
 				B6BF9BDC596A48798C66EA25EBAA85EE /* SettingsMockPreview.swift */,
 				B2C3D4E5F6A890123456789B /* EnabledButtonsPicker.swift */,
 			);
@@ -1202,7 +1196,6 @@
 				245E6C76A4D8488796CB0225313A4310 /* ModifierKeyToggles.swift in Sources */,
 				18D7DFD6690D45C8A63982D2 /* SettingsLinkRow.swift in Sources */,
 				5C1867B80C2F46948F5C6336 /* SupportLinksSection.swift in Sources */,
-				02D5CE06E29A4A3087322871 /* DockDoorProPromo.swift in Sources */,
 				19186F88AF6644B3962A052F /* GeneralAppearanceSection.swift in Sources */,
 				6080FA3A5F224B2F932F1652 /* WindowSizeSettingsSection.swift in Sources */,
 				8EADE9C50DA94FA4B8E1E1F5 /* CompactModeSection.swift in Sources */,
@@ -1244,7 +1237,6 @@
 				BB5349C32EE7C3F5004B1FDD /* WindowPreviewCompact.swift in Sources */,
 				B5247D12ACED4D439B680104EC99DB30 /* WindowlessAppPreview.swift in Sources */,
 				AA11001122334455AA110022 /* DockLocker.swift in Sources */,
-				DBFD0B5445DD4F01BD0FBBAB /* DockDoorPro.swift in Sources */,
 				0B939F007507453EBD11BA0D /* Links.swift in Sources */,
 				2256F83C6A79407BB1FA5F33675A3463 /* SettingsTab.swift in Sources */,
 				90F759C96BCD45C7A871F3C0F34B72B4 /* SettingsSidebar.swift in Sources */,

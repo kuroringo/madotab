@@ -1,10 +1,8 @@
-import ConfettiSwiftUI
 import Defaults
 import SwiftUI
 
 struct FirstTimeCongratsTabView: View {
     var nextTab: () -> Void
-    @State private var counter: Int = 0
 
     var body: some View {
         VStack(alignment: .center, spacing: 24) {
@@ -45,8 +43,6 @@ struct FirstTimeCongratsTabView: View {
             }
         }
         .padding(32)
-        .onAppear { counter += 1 }
-        .confettiCannon(counter: $counter, num: 50, radius: 400)
     }
 }
 

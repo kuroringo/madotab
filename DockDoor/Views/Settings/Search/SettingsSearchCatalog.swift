@@ -18,15 +18,6 @@ enum SettingsSearchCatalog {
             icon: "star.bubble.fill"
         ),
         SettingsSearchItem(
-            id: "general.dockDoorPro",
-            title: String(localized: "Get DockDoor Pro"),
-            description: String(localized: "Replace the Dock entirely with the paid app from the same developer"),
-            keywords: ["pro", "premium", "upgrade", "paid", "dock replacement"],
-            tab: "General",
-            section: String(localized: "Support & Contributions"),
-            icon: "sparkles"
-        ),
-        SettingsSearchItem(
             id: "general.launchAtLogin",
             title: String(localized: "Launch DockDoor at login"),
             keywords: ["startup", "boot", "open", "auto"],

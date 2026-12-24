@@ -974,6 +974,8 @@ class KeybindHelper {
                 dispatchHeldKeyAction(actionTask)
             }
             if shouldConsume { return nil }
+            // While the switcher is open, unhandled shortcuts must not reach the app behind it: Cmd+Q would quit it.
+            if switcherSessionActive, !previewCoordinator.tapSnapshot.isSearchFocused { return nil }
 
         case .leftMouseDown:
             let isWindowSwitcherActive = previewCoordinator.windowSwitcherCoordinator.windowSwitcherActive

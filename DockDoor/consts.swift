@@ -86,10 +86,10 @@ extension Defaults.Keys {
     static let useEmbeddedDockPreviewElements = Key<Bool>("useEmbeddedDockPreviewElements", default: false)
     static let disableDockStyleTrafficLights = Key<Bool>("disableDockStyleTrafficLights", default: false)
     static let disableDockStyleTitles = Key<Bool>("disableDockStyleTitles", default: false)
-    static let showMassActionButtons = Key<Bool>("showMassActionButtons", default: true)
+    static let showMassActionButtons = Key<Bool>("showMassActionButtons", default: false)
 
     static let persistedWindowOrder = Key<[WindowOrderPersistence.PersistedWindowEntry]>("persistedWindowOrder", default: [])
-    static let showAnimations = Key<Bool>("showAnimations", default: true)
+    static let showAnimations = Key<Bool>("showAnimations", default: false)
     static let gradientColorPalette = Key<GradientColorPaletteSettings>("gradientColorPalette", default: .init())
     static let enableWindowSwitcher = Key<Bool>("enableWindowSwitcher", default: true)
     static let instantWindowSwitcher = Key<Bool>("instantWindowSwitcher", default: false)
@@ -121,7 +121,7 @@ extension Defaults.Keys {
     static let compactModeTitleFormat = Key<CompactModeTitleFormat>("compactModeTitleFormat", default: .appNameAndTitle)
     static let compactModeItemSize = Key<CompactModeItemSize>("compactModeItemSize", default: .medium)
     static let compactModeHideTrafficLights = Key<Bool>("compactModeHideTrafficLights", default: false)
-    static let showWindowlessAppQuitButton = Key<Bool>("showWindowlessAppQuitButton", default: true)
+    static let showWindowlessAppQuitButton = Key<Bool>("showWindowlessAppQuitButton", default: false)
 
     // Per-feature compact mode thresholds (0 = disabled, 1+ = enable when window count >= threshold)
     static let windowSwitcherCompactThreshold = Key<Int>("windowSwitcherCompactThreshold", default: 0)
@@ -143,7 +143,6 @@ extension Defaults.Keys {
     static let collapseNativeTabsIntoSingleWindow = Key<Bool>("collapseNativeTabsIntoSingleWindow", default: false)
     static let showMenuBarIcon = Key<Bool>("showMenuBarIcon", default: true)
     static let showSettingsDescriptions = Key<Bool>("showSettingsDescriptions", default: true)
-    static let hideDockDoorProBanner = Key<Bool>("hideDockDoorProBanner", default: false)
     static let raisedWindowLevel = Key<Bool>("raisedWindowLevel", default: true)
     static let launched = Key<Bool>("launched", default: false)
     static let reopenSettingsAfterRestart = Key<Bool>("reopenSettingsAfterRestart", default: false)
@@ -208,7 +207,7 @@ extension Defaults.Keys {
     static let switcherShowWindowTitle = Key<Bool>("switcherShowWindowTitle", default: true)
     static let switcherWindowTitleVisibility = Key<WindowTitleVisibility>("switcherWindowTitleVisibility", default: .alwaysVisible)
     static let switcherAppIconSize = Key<CGFloat>("switcherAppIconSize", default: 0)
-    static let switcherTrafficLightButtonsVisibility = Key<TrafficLightButtonsVisibility>("switcherTrafficLightButtonsVisibility", default: .dimmedOnPreviewHover)
+    static let switcherTrafficLightButtonsVisibility = Key<TrafficLightButtonsVisibility>("switcherTrafficLightButtonsVisibility", default: .never)
     static let switcherEnabledTrafficLightButtons = Key<Set<WindowAction>>("switcherEnabledTrafficLightButtons", default: [.quit, .close, .minimize, .toggleFullScreen])
     static let switcherUseMonochromeTrafficLights = Key<Bool>("switcherUseMonochromeTrafficLights", default: false)
     static let switcherUseEmbeddedDockPreviewElements = Key<Bool>("switcherUseEmbeddedDockPreviewElements", default: false)
@@ -285,12 +284,12 @@ extension Defaults.Keys {
     static let gestureSwipeThreshold = Key<CGFloat>("gestureSwipeThreshold", default: 50)
 
     // Dock Preview Gestures (towards/away from dock - automatically translates based on dock position)
-    static let enableDockPreviewGestures = Key<Bool>("enableDockPreviewGestures", default: true)
+    static let enableDockPreviewGestures = Key<Bool>("enableDockPreviewGestures", default: false)
     static let dockSwipeTowardsDockAction = Key<WindowAction>("dockSwipeTowardsDockAction", default: .minimize)
     static let dockSwipeAwayFromDockAction = Key<WindowAction>("dockSwipeAwayFromDockAction", default: .maximize)
 
     // Window Switcher Gestures (up/down only - switcher is always horizontally centered)
-    static let enableWindowSwitcherGestures = Key<Bool>("enableWindowSwitcherGestures", default: true)
+    static let enableWindowSwitcherGestures = Key<Bool>("enableWindowSwitcherGestures", default: false)
     static let switcherSwipeUpAction = Key<WindowAction>("switcherSwipeUpAction", default: .maximize)
     static let switcherSwipeDownAction = Key<WindowAction>("switcherSwipeDownAction", default: .minimize)
 
@@ -312,18 +311,18 @@ extension Defaults.Keys {
 
     // MARK: - Middle Click Action
 
-    static let middleClickAction = Key<WindowAction>("middleClickAction", default: .close)
+    static let middleClickAction = Key<WindowAction>("middleClickAction", default: .none)
 
     // MARK: - Window Preview Keyboard Shortcuts
 
     static let cmdShortcut1Key = Key<UInt16>("cmdShortcut1Key", default: UInt16(kVK_ANSI_W))
-    static let cmdShortcut1Action = Key<WindowAction>("cmdShortcut1Action", default: .close)
+    static let cmdShortcut1Action = Key<WindowAction>("cmdShortcut1Action", default: .none)
 
     static let cmdShortcut2Key = Key<UInt16>("cmdShortcut2Key", default: UInt16(kVK_ANSI_M))
-    static let cmdShortcut2Action = Key<WindowAction>("cmdShortcut2Action", default: .minimize)
+    static let cmdShortcut2Action = Key<WindowAction>("cmdShortcut2Action", default: .none)
 
     static let cmdShortcut3Key = Key<UInt16>("cmdShortcut3Key", default: UInt16(kVK_ANSI_Q))
-    static let cmdShortcut3Action = Key<WindowAction>("cmdShortcut3Action", default: .quit)
+    static let cmdShortcut3Action = Key<WindowAction>("cmdShortcut3Action", default: .none)
 
     // MARK: - Window Switcher Selection Key
 

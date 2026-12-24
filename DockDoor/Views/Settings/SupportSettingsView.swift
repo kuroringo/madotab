@@ -6,7 +6,6 @@ struct SupportSettingsView: View {
 
     var body: some View {
         SettingsFormView {
-            DockDoorProBanner()
             permissionsSection
             updatesSection
             acknowledgmentsSection

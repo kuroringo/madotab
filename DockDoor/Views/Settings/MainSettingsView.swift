@@ -11,7 +11,6 @@ struct MainSettingsView: View {
 
     var body: some View {
         SettingsFormView {
-            DockDoorProBanner()
             supportAndContributionsSection
             applicationBasicsSection
             activeAppIndicatorSection
