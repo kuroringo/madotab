@@ -13,6 +13,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var activeAppIndicator: ActiveAppIndicatorCoordinator?
     private var dockLocker: DockLocker?
     private var statusBarItem: NSStatusItem?
+    private var titleExpiryTimer: Timer?
     private let windowActionsMenu = WindowActionsMenuController()
     #if DEBUG
         private var debugHarness: DebugTestHarness?
@@ -62,7 +63,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         WindowOrderPersistence.purgeExpired()
-        ScreenReservations.shared.start()
+        // This app runs for weeks, so titles saved at the last quit must also expire while it is running.
+        titleExpiryTimer = Timer.scheduledTimer(withTimeInterval: 60 * 60, repeats: true) { _ in
+            WindowOrderPersistence.purgeExpired()
+        }
 
         if !Defaults[.launched] {
             handleFirstTimeLaunch()
@@ -229,6 +233,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func handleSystemWake() {
+        WindowOrderPersistence.purgeExpired()
         wakeRecoveryTask?.cancel()
 
         wakeRecoveryTask = Task {

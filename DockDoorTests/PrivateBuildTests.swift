@@ -1,4 +1,5 @@
 import CoreGraphics
+import Defaults
 @testable import DockDoor
 import Foundation
 import Testing
@@ -16,6 +17,15 @@ struct WindowOrderRetentionTests {
             now: now
         )
         #expect(kept.map(\.windowTitle) == ["recent", "edge"])
+    }
+
+    @Test func purgeRemovesExpiredTitlesFromStorage() {
+        let original = Defaults[.persistedWindowOrder]
+        defer { Defaults[.persistedWindowOrder] = original }
+        let now = Date()
+        Defaults[.persistedWindowOrder] = [entry("recent", age: 60, now: now), entry("old", age: 25 * 3600, now: now)]
+        WindowOrderPersistence.purgeExpired()
+        #expect(Defaults[.persistedWindowOrder].map(\.windowTitle) == ["recent"])
     }
 }
 

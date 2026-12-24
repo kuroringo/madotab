@@ -877,7 +877,14 @@ final class DockObserver {
         }
     }
 
+    /// Clicks and scrolls are only needed for features that act on the Dock or on title bars.
+    private static var needsEventTap: Bool {
+        Defaults[.enableDockPreviews] || Defaults[.shouldHideOnDockItemClick] || Defaults[.enableCmdRightClickQuit]
+            || Defaults[.enableDockScrollGesture] || Defaults[.enableTitleBarScrollGesture]
+    }
+
     private func setupEventTap() {
+        guard Self.needsEventTap else { return }
         guard eventTap == nil, DockObserver.canPostEvents else { return }
         var eventMask: CGEventMask = (1 << CGEventType.leftMouseDown.rawValue) |
             (1 << CGEventType.rightMouseDown.rawValue) |
