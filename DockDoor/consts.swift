@@ -92,7 +92,7 @@ extension Defaults.Keys {
     static let showAnimations = Key<Bool>("showAnimations", default: false)
     static let gradientColorPalette = Key<GradientColorPaletteSettings>("gradientColorPalette", default: .init())
     static let enableWindowSwitcher = Key<Bool>("enableWindowSwitcher", default: true)
-    static let instantWindowSwitcher = Key<Bool>("instantWindowSwitcher", default: false)
+    static let instantWindowSwitcher = Key<Bool>("instantWindowSwitcher", default: true)
     static let enableDockPreviews = Key<Bool>("enableDockPreviews", default: false)
     static let dockPreviewActivationMode = Key<DockPreviewActivationMode>("dockPreviewActivationMode", default: .hover)
     static let dockPreviewActivationModifier = Key<DockPreviewActivationModifier>("dockPreviewActivationModifier", default: .option)

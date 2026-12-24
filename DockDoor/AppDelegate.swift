@@ -190,6 +190,16 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let actionsItem = NSMenuItem(title: windowActionsMenu.menu.title, action: nil, keyEquivalent: "")
         actionsItem.submenu = windowActionsMenu.menu
         menu.addItem(actionsItem)
+        let sizeItem = NSMenuItem(title: String(localized: "Preview Size"), action: nil, keyEquivalent: "")
+        let sizeMenu = NSMenu()
+        for (index, size) in PreviewSize.allCases.enumerated() {
+            let item = NSMenuItem(title: size.localizedName, action: #selector(selectPreviewSize(_:)), keyEquivalent: "")
+            item.target = self
+            item.tag = index
+            sizeMenu.addItem(item)
+        }
+        sizeItem.submenu = sizeMenu
+        menu.addItem(sizeItem)
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: String(localized: "Support DockDoor"), action: #selector(openDonationPage), keyEquivalent: ""))
         menu.addItem(NSMenuItem.separator())
@@ -208,6 +218,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         if let button = statusBarItem?.button {
             button.menu?.popUp(positioning: nil, at: NSPoint(x: 0, y: button.bounds.maxY), in: button)
         }
+    }
+
+    @MainActor @objc private func selectPreviewSize(_ sender: NSMenuItem) {
+        PreviewSize.allCases[sender.tag].apply()
     }
 
     @objc private func quitAppWrapper() {
@@ -354,6 +368,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             context.timingFunction = CAMediaTimingFunction(name: .easeOut)
             newWindow.animator().alphaValue = 1
         }
+    }
+}
+
+extension AppDelegate: NSMenuItemValidation {
+    func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+        if menuItem.action == #selector(selectPreviewSize(_:)) {
+            menuItem.state = PreviewSize.allCases[menuItem.tag] == PreviewSize.current ? .on : .off
+        }
+        return true
     }
 }
 

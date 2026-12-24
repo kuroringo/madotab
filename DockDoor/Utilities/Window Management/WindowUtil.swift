@@ -337,7 +337,8 @@ enum WindowUtil {
         let windows = cachedWindows ?? desktopSpaceWindowCacheManager.readCache(pid: pid)
         return Set(windows.compactMap { window -> CGWindowID? in
             guard window.image != nil,
-                  Date().timeIntervalSince(window.imageCapturedTime) <= cacheLifespan
+                  Date().timeIntervalSince(window.imageCapturedTime) <= cacheLifespan,
+                  PreviewSize.isCurrentResolution(capturedAt: window.imageCapturedTime)
             else { return nil }
             return window.id
         })
@@ -553,7 +554,9 @@ extension WindowUtil {
                 let cachedImage = cachedWindow.image
             {
                 let cacheLifespan = Defaults[.screenCaptureCacheLifespan]
-                if Date().timeIntervalSince(cachedWindow.imageCapturedTime) <= cacheLifespan {
+                if Date().timeIntervalSince(cachedWindow.imageCapturedTime) <= cacheLifespan,
+                   PreviewSize.isCurrentResolution(capturedAt: cachedWindow.imageCapturedTime)
+                {
                     return cachedImage
                 }
             }
@@ -562,7 +565,16 @@ extension WindowUtil {
         var cgImage: CGImage
         let connectionID = CGSMainConnectionID()
         var windowIDUInt32 = UInt32(windowID)
-        let qualityOption: CGSWindowCaptureOptions = (Defaults[.windowImageCaptureQuality] == .best) ? .bestResolution : .nominalResolution
+        let entry = (CGWindowListCopyWindowInfo(.optionIncludingWindow, windowID) as? [[String: AnyObject]])?.first
+        let bounds = (entry?[kCGWindowBounds as String] as? NSDictionary).flatMap { CGRect(dictionaryRepresentation: $0) }
+        // One pixel per point is plenty for windows larger than the preview; smaller ones need every pixel to stay sharp.
+        let targetPixelSize = PreviewImageScaler.targetPixelSize
+        let needsEveryPixel = if let targetPixelSize, let bounds {
+            PreviewImageScaler.fitScale(for: bounds.size, target: targetPixelSize) > 1
+        } else {
+            false
+        }
+        let qualityOption: CGSWindowCaptureOptions = (Defaults[.windowImageCaptureQuality] == .best || needsEveryPixel) ? .bestResolution : .nominalResolution
         let capturedWindows = CGSHWCaptureWindowList(
             connectionID,
             &windowIDUInt32,
@@ -570,15 +582,13 @@ extension WindowUtil {
             [.ignoreGlobalClipShape, .fullSize, qualityOption]
         ) as? [CGImage]
         let capturedImage = capturedWindows?.first
-        let entry = (CGWindowListCopyWindowInfo(.optionIncludingWindow, windowID) as? [[String: AnyObject]])?.first
-        let bounds = (entry?[kCGWindowBounds as String] as? NSDictionary).flatMap { CGRect(dictionaryRepresentation: $0) }
         let transparent = capturedImage.map(isFullyTransparent) ?? false
         let clipped = capturedImage.map { isClippedBySpaceTransition($0, bounds: bounds, windowID: windowID) } ?? false
         logCapture(windowID: windowID, pid: pid, title: windowTitle, image: capturedImage, transparent: transparent, clipped: clipped, entry: entry, quality: qualityOption)
         guard let capturedImage, !transparent, !clipped else {
             throw captureError
         }
-        cgImage = capturedImage
+        cgImage = targetPixelSize.map { PreviewImageScaler.downscaled(capturedImage, target: $0) } ?? capturedImage
 
         // Only scale down if previewScale is greater than 1
         let previewScale = Int(Defaults[.windowPreviewImageScale])

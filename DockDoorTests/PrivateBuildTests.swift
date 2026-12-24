@@ -48,3 +48,29 @@ struct KeyTapGatingTests {
         #expect(KeybindHelper.holdsShortcutModifiers([], for: [UserKeyBind(keyCode: 105, modifierFlags: 0)]))
     }
 }
+
+struct PreviewImageScalerTests {
+    private let target = CGSize(width: 600, height: 375)
+
+    private func image(_ width: Int, _ height: Int) -> CGImage {
+        let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue)!
+        context.setFillColor(CGColor(red: 1, green: 0, blue: 0, alpha: 1))
+        context.fill(CGRect(x: 0, y: 0, width: width, height: height))
+        return context.makeImage()!
+    }
+
+    @Test func largeWindowIsReducedToThePreview() {
+        let result = PreviewImageScaler.downscaled(image(2560, 1440), target: target)
+        #expect(result.width == 600)
+        #expect(result.height == 338)
+    }
+
+    @Test func smallWindowIsNeverEnlarged() {
+        let result = PreviewImageScaler.downscaled(image(400, 300), target: target)
+        #expect(result.width == 400 && result.height == 300)
+    }
+
+    @Test func presetsKeepTheSameProportions() {
+        #expect(PreviewSize.allCases.allSatisfy { $0.size.width / $0.size.height == 1.6 })
+    }
+}
