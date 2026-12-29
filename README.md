@@ -8,11 +8,26 @@
 
 ![⌘Tab を押すと、開いているウインドウが縮小画像で並ぶ](docs/switcher.png)
 
+*English: MadoTab ("window tab") replaces Cmd+Tab on macOS so that it switches between windows instead of apps. Hold Command, pick a window with Tab, the arrow keys or the mouse, and let go. That is all it does. No network access, no automatic updates. It is a cut-down, modified version of [DockDoor](https://github.com/ejbills/DockDoor) and not an official one. Built for macOS 26 or later on Apple silicon; tested only on macOS 27. [GPL-3.0-or-later](LICENSE).*
+
 macOS の ⌘Tab は、同じアプリのウインドウが何枚あっても1つにまとめて表示します。
 MadoTab は、開いているウインドウを1枚ずつ並べます。
 
 シンプル、極力シンプルに。
 キーボード操作で必要最小限のことだけができるアプリにしました。
+
+## 入れ方
+
+いまは、ソースコードから作る方法だけです。Xcode 27 以降が要ります。
+
+```sh
+git clone --depth 1 https://github.com/kuroringo/madotab.git
+cd madotab
+scripts/build.sh
+```
+
+できた `build/MadoTab.app` を「アプリケーション」フォルダに入れて開きます。
+はじめて開くと設定が出るので、「権限」にある2つをどちらも許可してください。
 
 ## 使い方
 
@@ -50,6 +65,8 @@ macOS 26 以降の Apple Silicon の Mac と、次の2つの許可が必要で�
 | 画面収録 | ウインドウの縮小画像を作る |
 
 macOS の版によって、設定画面での名前が少し違います。
+
+動作を確かめたのは macOS 27 だけです。
 
 ## プライバシー
 

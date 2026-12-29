@@ -34,6 +34,19 @@ The notice that came with DockDoor:
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 ------------------------------------------------------------------------
+Code that DockDoor took from others and that is still in MadoTab:
+
+AltTab (https://github.com/lwouis/alt-tab-macos), by lwouis and
+contributors, under the GNU General Public License version 3 (see LICENSE):
+parts of MadoTab/Extensions/AXUIElement.swift and
+MadoTab/Utilities/PrivateApis.swift.
+
+The way to give a window the keyboard focus (makeKeyWindow in
+MadoTab/Utilities/Window Management/WindowUtil.swift) was found and
+described by asmvik:
+https://github.com/Hammerspoon/hammerspoon/issues/370#issuecomment-545545468
+
+------------------------------------------------------------------------
 Defaults
 
 MIT License

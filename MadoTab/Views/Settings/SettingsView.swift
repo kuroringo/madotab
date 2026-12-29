@@ -33,7 +33,7 @@ struct SettingsView: View {
     @Default(.showsMenuBarIcon) private var showsMenuBarIcon
 
     private static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "Unknown"
-    private static let repository = URL(string: "https://github.com/ejbills/DockDoor")!
+    private static let repository = URL(string: "https://github.com/kuroringo/madotab")!
 
     var body: some View {
         Form {
