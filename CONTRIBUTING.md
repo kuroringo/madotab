@@ -19,6 +19,8 @@ macOS の版、何をしたか、どうなったか、どうなるはずだっ�
 Xcode 27 以降が必要です。
 
 ```sh
+git clone --depth 1 https://github.com/kuroringo/madotab.git
+cd madotab
 scripts/build.sh    # build/MadoTab.app ができる
 xcodebuild test -project MadoTab.xcodeproj -scheme MadoTab
 ```
@@ -29,6 +31,12 @@ xcodebuild test -project MadoTab.xcodeproj -scheme MadoTab
 簡易な署名では、作り直すたびに許可をやり直す必要があります。
 
 テストを動かすときは、Xcode の「Signing & Capabilities」で、チームをご自分のものに変えてください。
+
+配布版は、次のコマンドで作ります。Apple の公証まで受けるので、Apple Developer Program のチーム ID が要ります。
+
+```sh
+TEAM_ID=… scripts/release.sh
+```
 
 文字キーの受け取り口が閉じていることは、次のコマンドで外から確かめられます。
 

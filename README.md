@@ -18,16 +18,10 @@ MadoTab は、開いているウインドウを1枚ずつ並べます。
 
 ## 入れ方
 
-いまは、ソースコードから作る方法だけです。Xcode 27 以降が要ります。
+1. [Releases](https://github.com/kuroringo/madotab/releases) から zip をダウンロードして展開し、`MadoTab.app` を「アプリケーション」フォルダに入れます。
+2. MadoTab を開くと設定が出るので、「権限」にある2つをどちらも許可します。
 
-```sh
-git clone --depth 1 https://github.com/kuroringo/madotab.git
-cd madotab
-scripts/build.sh
-```
-
-できた `build/MadoTab.app` を「アプリケーション」フォルダに入れて開きます。
-はじめて開くと設定が出るので、「権限」にある2つをどちらも許可してください。
+自分でビルドする方法は [CONTRIBUTING](CONTRIBUTING.md) にあります。
 
 ## 使い方
 
