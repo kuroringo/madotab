@@ -1622,7 +1622,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開いているウィンドウがありません"
+            "value" : "開いているウインドウがありません"
           }
         },
         "ko" : {
@@ -2384,7 +2384,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MadoTabを終了"
+            "value" : "MadoTab を終了"
           }
         },
         "ko" : {
@@ -2575,7 +2575,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MadoTabを再起動"
+            "value" : "MadoTab を再起動"
           }
         },
         "ko" : {
@@ -2665,7 +2665,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "重新打開MadoTab"
+            "value" : "重新打開 MadoTab"
           }
         }
       }
@@ -4391,6 +4391,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "この設定をもう一度開くには、「アプリケーション」フォルダから MadoTab を開いてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 설정을 다시 보려면 ‘응용 프로그램’ 폴더에서 MadoTab을 여십시오."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "若要再次查看這些設定，請從「應用程式」檔案夾打開 MadoTab。"
           }
         }
       }
