@@ -78,6 +78,12 @@ MadoTab は、[ejbills](https://github.com/ejbills) さんの [DockDoor](https:/
 
 DockDoor の公式の版ではないので、MadoTab の不具合を DockDoor に報告しないでください。
 
+## 応援
+
+MadoTab は無料で、機能の制限もありません。
+気に入ったら、まずは土台を作った [DockDoor](https://dockdoor.net/donate) への応援をお願いします。
+MadoTab への応援は、[GitHub Sponsors](https://github.com/sponsors/kuroringo) で受け付けています。
+
 ## ライセンス
 
 [GPL-3.0](LICENSE)（またはそれ以降の版）です。
