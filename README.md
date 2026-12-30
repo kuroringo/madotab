@@ -25,7 +25,33 @@ MadoTab は、開いているウインドウを1枚ずつ並べます。
 ## 入れ方
 
 1. [Releases](https://github.com/kuroringo/madotab/releases) から zip をダウンロードして展開し、`MadoTab.app` を「アプリケーション」フォルダに入れます。
-2. MadoTab を開くと設定が出るので、「権限」にある2つをどちらも許可します。
+2. MadoTab を開くと設定が出るので、「権限」にある2つをどちらも許可します。macOS 27.3 以降は、次の手順が要ります。
+
+### macOS 27.3 以降での許可
+
+「システムとアプリの保護の上書き」は、アプリを手で加える方式です。
+
+1. MadoTab の設定で「許可」を押し、開いた画面の一覧の下にある「＋」を押します。
+2. 「アプリケーション」フォルダの MadoTab を選びます。
+3. 左の「システム保護を上書き」を押します。青い「アプリを選択」では、MadoTab は動きません。
+4. 警告が5つ並びます。下までスクロールして、それぞれの「OK」を押します。
+5. 左下の「システムとアプリの保護の上書きを許可」を押し、Mac のパスワードを入れます。
+
+警告が強いのは、ほかのアプリのウインドウを操作できる許可が、macOS にこれしかないためです。
+MadoTab は、ウインドウを見つけて前に出すことと、⌘Tab を受け取ることにだけ使います。
+くわしくは「[プライバシー](#プライバシー)」をご覧ください。
+
+<details><summary>English: granting the permission on macOS 27.3 or later</summary>
+
+1. In MadoTab's settings, click "Grant" next to "System & App Protection Override". Click "+" below the list that opens.
+2. Choose MadoTab in the Applications folder.
+3. Click "Override System Protections" on the left. MadoTab cannot work with the blue "Choose Apps" button.
+4. Scroll through the five warnings and click "OK" on each.
+5. Click "Allow System & App Protection Override" at the bottom left and enter your Mac password.
+
+macOS has no narrower permission for controlling other apps' windows. MadoTab uses it only to find windows, bring them to the front and receive Cmd+Tab.
+
+</details>
 
 自分でビルドする方法は [CONTRIBUTING](CONTRIBUTING.md) にあります。
 
@@ -64,12 +90,10 @@ macOS 26 以降の Apple Silicon の Mac と、次の2つの許可が必要で�
 
 | 許可 | 使いみち |
 |---|---|
-| アクセシビリティ | ⌘Tab を受け取り、ウインドウを前に出す |
+| アクセシビリティ（macOS 27 からは「デバイスの制御とデータへのアクセス」、27.3 からは「システムとアプリの保護の上書き」） | ⌘Tab を受け取り、ウインドウを前に出す |
 | 画面収録 | ウインドウの縮小画像を作る |
 
-macOS の版によって、設定画面での名前が少し違います。
-
-動作を確かめたのは macOS 27 だけです。
+動作を確かめたのは macOS 27.2 と 27.3 だけです。
 
 ## プライバシー
 
