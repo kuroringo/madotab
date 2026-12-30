@@ -4,11 +4,17 @@
 # MadoTab（窓タブ）
 
 ⌘Tab で、アプリではなくウインドウを切り替える Mac 用アプリ
+
+日本語 · English · 한국어 · 繁體中文 ほか
 </div>
 
 ![⌘Tab を押すと、開いているウインドウが縮小画像で並ぶ](docs/switcher.png)
 
 *English: MadoTab ("window tab") replaces Cmd+Tab on macOS so that it switches between windows instead of apps. Hold Command, pick a window with Tab, the arrow keys or the mouse, and let go. That is all it does. No network access, no automatic updates. It is a cut-down, modified version of [DockDoor](https://github.com/ejbills/DockDoor) and not an official one. Built for macOS 26 or later on Apple silicon; tested only on macOS 27. [GPL-3.0-or-later](LICENSE).*
+
+*한국어: MadoTab은 ⌘Tab으로 앱이 아니라 윈도우를 전환하는 macOS용 앱입니다. 화면이 한국어로 표시됩니다.*
+
+*繁體中文：MadoTab 讓 ⌘Tab 切換的是視窗，而不是 App。介面支援繁體中文。*
 
 macOS の ⌘Tab は、同じアプリのウインドウが何枚あっても1つにまとめて表示します。
 MadoTab は、開いているウインドウを1枚ずつ並べます。
@@ -48,6 +54,9 @@ MadoTab は、開いているウインドウを1枚ずつ並べます。
 | メニューバーのアイコン | 表示、非表示 |
 | プレビューサイズ | 小さい、中くらい、大きい |
 | 最大列数 | 自動、2〜6 |
+
+画面の言語は、Mac の設定に合わせて選ばれます。
+日本語、英語、韓国語、繁体字中国語のほか、DockDoor から受け継いだ約30の言語で表示できます。
 
 ## 必要なもの
 
